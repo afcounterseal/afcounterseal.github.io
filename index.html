@@ -105,11 +105,11 @@
 <section id="dilemma" class="sun">
   <div class="wrap sec">
     <div class="body">
-      <h2>The powerful device is unsafe. The safe device cannot be made powerful.</h2>
-      <p class="lead">A crypto wallet has had only two places to do its work, and each one fails.</p>
+      <h2>The device that can do everything can't be trusted. The device you can trust can't do enough — and isn't even safe.</h2>
+      <p class="lead">A crypto wallet has had only two places to do its work. The first device is the phone or computer — the host. The second is a dedicated signing device: the hardware wallet today, and Counterseal's own Authenticator. Each place fails on its own.</p>
       <div class="grid2">
-        <div class="card"><span class="tag">The phone or PC</span><h3>Powerful, and the target of every attacker</h3><p>It is the only device a user owns with enough computing power. It is also too complicated and too widely used to be safe.</p></div>
-        <div class="card"><span class="tag">The hardware wallet</span><h3>Safe only while it stays simple</h3><p>It exists because the phone and PC cannot be trusted with keys or with recovery. Every capability added to it makes it more complicated, which removes the reason it was adopted.</p></div>
+        <div class="card"><span class="tag">The phone or PC · the host</span><h3>Powerful, and the target of every attacker</h3><p>It is the only device a user owns with enough computing power. It is also too complicated, and runs too many programs from too many sources, to be trusted with a key. Pegasus — spyware that has taken over fully updated phones with no tap from the owner — is the standing proof: the general-purpose phone is widely regarded as impossible to defend with certainty.</p></div>
+        <div class="card"><span class="tag">The hardware wallet</span><h3>Simple, limited, and not even safe</h3><p>It exists because the phone and PC cannot be trusted with keys. But every capability added to it brings the phone's complexity back, so it stays frozen and limited. And it was never truly safe: it holds the recovery seed phrase — the one secret owners are least able to protect, and the cause of countless losses.</p></div>
       </div>
       <p>Four of the industry's largest problems follow directly from this.</p>
       <div class="rows">
@@ -118,7 +118,8 @@
         <div><b>The heists</b><span>Exchanges and institutions added the missing capability with servers and cloud services they run themselves. That added layer is where the Bybit and Binance thefts got in.</span></div>
         <div><b>A device altered before it reaches you</b><span>A hardware wallet holds the key, so one altered in the factory, in the mail or by a bad update can show its owner the expected payment and sign the attacker's. One altered batch exposes every buyer at once.</span></div>
       </div>
-      <div class="callout" style="border-left-color:var(--sun)"><p><strong>Counterseal adds a third place.</strong> The heavy work runs on a blockchain, which is powerful, is not your phone or computer, and is not a server any one company controls. The device stays simple. The phone or computer is reduced to proposing.</p></div>
+      <div class="callout" style="border-left-color:var(--sun)"><p><strong>Counterseal adds a third place — and it changes what the simple device can do.</strong> The heavy, ever-changing work moves onto a blockchain: powerful, not your phone or computer, and not a server any one company controls. The phone is reduced to proposing. The device stays simple — a hardware wallet, or Counterseal's own Authenticator, which holds no seed phrase at all — and the power it lacks now lives in a place built to hold it: plain-language reading of any transaction on any chain, kept current in real time; every blockchain and new standard integrated once, for everyone; and a defense that many devices share.</p></div>
+      <div class="callout" style="border-left-color:var(--seal)"><p><strong>No one defends alone.</strong> The third place is common ground, and its first shared resource is the Clear Signing repository — the definitions that turn any chain's transactions into plain words, kept current and held in common by everyone who uses them. Crypto owners have been isolated targets, picked off one at a time. On shared ground they become a community that defends itself, with shared resources and a shared watch. The supply-chain defense below is the same idea applied to the devices themselves.</p></div>
       <div class="callout" style="border-left-color:var(--alarm)"><p><strong>And the device itself?</strong> Any hardware wallet can be altered before it reaches its owner, and the owner cannot tell. Counterseal is built on that assumption. An Authenticator holds no private key that can move your money, so an altered one cannot pay by itself. Counterseal can test it at any time, and it cannot tell a test from a real payment. Each one caught counts against its batch, and when catches from unrelated accounts point at one batch, every subscriber who holds a device from it is protected. <a href="supply-chain.html"><strong>Turn the device into a spy catcher.</strong> Supply-chain security&nbsp;→</a></p></div>
       <figure class="mapfig">
         <svg viewBox="0 0 520 548" role="img" aria-label="Bitcoin, Ethereum, Solana, Base, Arbitrum, BNB Chain and many more blockchains connect to one wallet that runs on a blockchain. Below it, a hardware device shows a payment waiting for confirmation.">
@@ -142,20 +143,38 @@
             <circle cx="401.0" cy="241.3" r="29" fill="#fff" stroke="#10202b" stroke-width="2" stroke-dasharray="4 5"/>
             <text x="401.0" y="240.3" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#10202b">+ many</text>
             <text x="401.0" y="254.3" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#10202b">more</text>
-            <g fill="#7b93a6"><circle cx="392.4" cy="293.4" r="7" opacity="0.55"/><circle cx="368.4" cy="328.7" r="5.5" opacity="0.38"/><circle cx="339.8" cy="353.6" r="4.5" opacity="0.24"/><circle cx="127.6" cy="293.4" r="7" opacity="0.55"/><circle cx="151.6" cy="328.7" r="5.5" opacity="0.38"/><circle cx="180.2" cy="353.6" r="4.5" opacity="0.24"/></g>
+            
           </g>
           <g filter="url(#sh)">
             <path d="M260 112 L328 151 L328 229 L260 268 L192 229 L192 151 Z" fill="url(#hx)"/>
-            <text x="260" y="182" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="21" fill="#fff">Your wallet</text>
-            <text x="260" y="204" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#e2f3f6">runs on a blockchain</text>
+            <text x="260" y="182" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#fff">A blockchain</text>
+            <text x="260" y="204" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#e2f3f6">your wallet runs here</text>
             <text x="260" y="221" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#e2f3f6">(Internet Computer)</text>
           </g>
-          <use href="#ct-device" x="196" y="318" width="128" height="217" transform="rotate(-6 260 426)"/>
+          <use href="#ct-device" x="196" y="318" width="128" height="217"/>
           <text x="348" y="416" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#10202b">You confirm on</text>
           <text x="348" y="434" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#10202b">your own device</text>
         </svg>
         <figcaption>The third place. Your assets, including stablecoins such as USDC and USDT, stay on their own chains: Bitcoin, Ethereum, Solana and most other chains. The wallet's work runs on a second blockchain. The device in your hand shows the result and takes your decision.</figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+<section id="plain" class="mint">
+  <div class="wrap sec">
+    <div class="body">
+      <h2>In plain terms.</h2>
+      <p class="lead">The questions visitors ask first, each answered in a line.</p>
+      <div class="qa">
+        <div><b>Where does your wallet run?</b><span>Not on your phone, which is too exposed. Not on a company's computer, which is a bank with extra steps. On a blockchain — powerful, and owned by no one.</span></div>
+        <div><b>No seed phrase? Then what is my backup?</b><span>There is no secret phrase to lose, because the key is never assembled anywhere. You prove it is you on your own device, the way you log in to a bank, and recover with a second device, not a piece of paper.</span></div>
+        <div><b>Why isn't a hardware wallet enough?</b><span>It is frozen the day you buy it, and can only read transactions its firmware already knew. Counterseal's Authenticator reads any transaction, on any chain, kept current on the blockchain — so what you see is what you sign (WYSIWYS, after the familiar “what you see is what you get”). Every time.</span></div>
+        <div><b>How can a small device survive a factory tamper?</b><span>One guard can be swapped and you would never notice. A crowd notices. Many Counterseal devices check the same batch, so a tampered one is caught across strangers' accounts — and the catch protects everyone with that batch.</span></div>
+        <div><b>My phone is hacked. Am I finished?</b><span>Your phone can only propose. Only your Authenticator can approve. A hacked phone proposes into a wall.</span></div>
+        <div><b>What happens after I approve?</b><span>Counterseal sends the transaction out itself. With nearly every other wallet it goes back to your phone, which can keep it, delay it or show it to someone first. <a href="wallet.html#submission">What that stops &rarr;</a></span></div>
+        <div><b>What actually went wrong at Bybit?</b><span>The screen and the signature disagreed, and no one could see it. Counterseal shows you what the blockchain worked out the transaction truly does, and signs only that. <a href="bybit-side-by-side.html">See it side by side →</a></span></div>
+        <div><b>Isn't “on a blockchain” just someone else's server?</b><span>No single company can change it, take it down, or see inside your payments. That is the difference between a third place and a middleman.</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -197,6 +216,26 @@
     </div>
   </div>
 </section>
+<section id="operators" class="sun">
+  <div class="wrap sec">
+    <div class="body">
+      <h2>If you run an exchange, or hold assets for others.</h2>
+      <p class="lead">Bybit, Binance and Bitget were not careless. They had the three openings every custodian has, because the openings are in the architecture, not the operator. Here is each one, and what Counterseal puts in its place.</p>
+      <div class="grid3">
+        <div class="card"><span class="tag">Opening 1 · The interface</span><h3>Signers approve what a screen shows</h3><p>Change the web page or the app that feeds the signer, and you change what gets signed. This was Bybit.</p><p><strong>Counterseal:</strong> the Authenticator shows what the wallet worked out from the transaction itself, not what the host claims. A lying screen disagrees with the device, and the disagreement is the alarm.</p></div>
+        <div class="card"><span class="tag">Opening 2 · The signing system</span><h3>An automated signer can be reached</h3><p>Reach the system that signs for your automated wallets and it will produce valid authorizations, with no person to deceive. This was Binance and Bitget.</p><p><strong>Counterseal:</strong> no signature is produced until the owner — a person, or a policy they set — confirms the real transaction on the Authenticator. The host and its servers cannot authorize.</p></div>
+        <div class="card"><span class="tag">Opening 3 · The supply chain</span><h3>A device altered before it arrives</h3><p>A hardware wallet holds a key, so one tampered with in the factory or the mail can show the right payment and sign the wrong one.</p><p><strong>Counterseal:</strong> the Authenticator holds no key that can move funds, and can be tested at any time without knowing it is a test. A bad batch is caught across unrelated accounts.</p></div>
+      </div>
+      <div class="callout" style="border-left-color:var(--seal)"><p><strong>The same three openings, every time.</strong> Better procedures narrow them; they do not close them, which is why the thefts kept coming twenty months apart. Counterseal has none of the three: the host is reduced to proposing, the wallet runs on a blockchain no single company controls, and the decision is confirmed on a device in the owner's hand.</p></div>
+      <div class="cta">
+        <a class="btn" href="wysiwys.html">What you see is not what you sign →</a>
+        <a class="btn alt" href="bybit-side-by-side.html">See Bybit, side by side</a>
+        <a class="btn alt" href="wallet.html#how">How the architecture works</a>
+        <a class="btn alt" href="investors.html#contact">Ask for a technical walkthrough</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="series" class="sky">
   <div class="wrap sec">
     <div class="body">
@@ -219,19 +258,19 @@
   <div class="wrap">
     <div class="fcols">
       <div><a class="brand" href="index.html"><svg class="mark" viewBox="13 5.5 61 52.5" aria-hidden="true"><path fill-rule="evenodd" fill="#f80010" d="M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z"/></svg> Counterseal</a><p class="small">A blockchain that runs the wallet for your other blockchains. Plus privacy.</p></div>
-      <div><h4>The Wallet and the Authenticator</h4><a href="wallet.html">How it works</a><a href="wallet.html#recovery">Recovery</a><a href="wallet.html#who">Who runs it</a><a href="device.html">The Authenticator</a><a href="supply-chain.html">Supply-chain security</a></div>
-      <div><h4>Services and Journal</h4><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="heist-1.html">The heists, part 1</a><a href="heist-4.html">The heists, part 4</a></div>
+      <div><h4>The Wallet and the Authenticator</h4><a href="wallet.html">How it works</a><a href="wallet.html#submission">After you approve</a><a href="wallet.html#recovery">Recovery</a><a href="wallet.html#who">Who runs it</a><a href="device.html">The Authenticator</a><a href="supply-chain.html">Supply-chain security</a></div>
+      <div><h4>Services and Journal</h4><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="wysiwys.html">What you see is not what you sign</a><a href="heist-1.html">The heists, part 1</a><a href="heist-4.html">The heists, part 4</a></div>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.85 · December 22, 2026</p>
+    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
   </div>
 </footer>
 
 <script>
 (function(){function up(){if(location.hash.length>1)return;try{var d=document.documentElement,b=d.style.scrollBehavior;d.style.scrollBehavior="auto";window.scrollTo(0,0);d.style.scrollBehavior=b;}catch(e){}}
-if("scrollRestoration" in history){try{history.scrollRestoration="manual";}catch(e){}}
-up();window.addEventListener("pageshow",up);window.addEventListener("load",function(){up();setTimeout(up,60);setTimeout(up,300);});})();
+var nv=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};if(nv.type==="back_forward")return;
+up();window.addEventListener("load",function(){up();setTimeout(up,60);setTimeout(up,300);});})();
 </script>
 <script>
 (function(){var links=document.querySelectorAll("header.nav nav a");function page(){var p=location.pathname.split("/").pop()||"index.html";return p;}

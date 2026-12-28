@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What You See Is Not What You Sign · Counterseal Journal</title>
+<meta name="description" content="Fourteen ordinary questions about how a hardware wallet signs a transaction, and what the answers allow when they are put together. From the nonce to Bybit.">
+<style>.article p.pull{font-size:clamp(24px,3.6vw,32px);line-height:1.2}.article .tablewrap{border:1px solid var(--line)}.article .vs th,.article .vs td{border-left:0;border-right:0}.article h2{margin-top:34px}.q{margin-top:14px;display:flex;flex-direction:column;gap:6px}.q b{font:600 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--seal)}.q h3{font-size:22px;line-height:1.25;margin:0}.article pre{margin:0;overflow-x:auto;background:#10202b;color:#dbe5ec;border-radius:12px;padding:18px 20px;font:400 14px/1.65 var(--mono);tab-size:2}.article pre i{font-style:normal;color:#93a7b5}.article pre em{font-style:normal;font-weight:600;color:#ff8a8d}.article pre u{text-decoration:none;font-weight:600;color:#7fd6a8}.article .fact{display:flex;gap:18px;align-items:center;border:2px solid var(--seal);border-radius:12px;padding:16px 20px;scroll-margin-top:90px}.fact>b{flex:none;width:54px;height:54px;border-radius:50%;background:var(--seal);color:#fff;font:700 24px/54px var(--display);text-align:center}.article .fact p{font-size:18px;line-height:1.45;font-weight:600}.fact p span{display:block;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--seal);margin-bottom:6px}.fact:target{background:#fff1f1}.uses{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 8px}.article .uses a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--seal);border-radius:99px;padding:3px 13px 3px 4px;font-size:14px;line-height:1.3;font-weight:500;color:var(--ink);text-decoration:none}.uses b,.article a.fn{display:inline-block;min-width:25px;height:25px;border-radius:99px;background:var(--seal);color:#fff;font:600 13px/25px var(--mono);text-align:center;text-decoration:none}.article a.fn{margin:0 3px 0 2px;padding:0 5px;min-width:15px;box-sizing:content-box}.article .uses a:hover{background:#fff1f1}.article h3{font-size:22px;margin-top:12px}@media(max-width:760px){.article pre{font-size:12px;padding:14px}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11.5 1.5 64 60'%3E%3Cpath fill-rule='evenodd' fill='%23f80010' d='M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Counterseal home"><svg class="mark" viewBox="13 5.5 61 52.5" aria-hidden="true"><path fill-rule="evenodd" fill="#f80010" d="M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z"/></svg> Counterseal</a>
+<nav aria-label="Pages"><a href="wallet.html">The wallet</a><a href="device.html">The Device</a><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="investors.html">Investors</a><a href="investors.html#contact">Contact</a></nav>
+</div></header>
+<script src="js/menu.js"></script>
+<main id="top">
+<div class="arthead"><div class="wrap">
+<div class="series">Journal · WYSIWYS · Part 1</div>
+<h1>What You See Is Not What You Sign</h1>
+<p class="stand">Fourteen ordinary questions about how a hardware wallet signs a transaction. No single answer alarmed me. Together they explain how three valid signatures emptied Bybit’s wallet, and why better screens will not be enough.</p>
+</div></div>
+<article class="article">
+<p>On February 21, 2025, three people at Bybit approved a routine transfer out of the company’s cold wallet, the wallet kept offline. Each used a separate hardware wallet. No hardware wallet was broken into. No signature was forged. Every signature was valid, and about $1.5 billion was gone.</p>
+<p>I came to crypto wallets from network security. On paper, the usual arrangement looks sound. A software wallet on a phone or computer prepares the transaction. A hardware wallet holds the private key, shows the transaction on its own screen, and signs only when a button is pressed. I saw nothing unusual in it.</p>
+<p>So I asked how it works, one small question at a time. Below is an outline of those questions, with the answers checked against published source code and incident reports. For the device I use Ledger’s Ethereum application, because its code is public and can be checked. I did not check other makers’ devices. I will call the phone, browser or computer <strong>the host</strong>.</p>
+<p>Each answer is ordinary. Keep the numbered facts. They are needed later, all at once. Wherever a red number appears, it leads back to its fact.</p>
+
+<h2>Part one: a transaction goes to the device</h2>
+
+<div class="q"><b>Question 1</b><h3>How does a transaction get into the hardware wallet?</h3></div>
+<p>The host builds the complete unsigned transaction and sends it over a cable or Bluetooth. The device decodes it, displays what it can, and waits for the button. Then it returns a signature: three numbers, called <code>v</code>, <code>r</code> and <code>s</code>.</p>
+<pre>host   → device : SIGN (unsigned)
+device → owner  : approve?
+device → host   : v, r, s</pre>
+<div class="fact" id="fact-1"><b aria-hidden="true">1</b><p><span>Fact 1</span>The host writes every field. The signature goes back to the host.</p></div>
+
+<div class="q"><b>Question 2</b><h3>How does the device know whether it can explain the transaction?</h3></div>
+<p>One would expect the device to examine the transaction and decide. It does not. A one-byte setting in the <code>SIGN</code> command tells it which way to proceed, and the host fills in that byte.</p>
+<pre>00  process it now       older path
+01  store it, and wait  Clear Signing
+02  go ahead            Clear Signing</pre>
+<p>Clear Signing means showing the transaction in plain words. The details arrive in a descriptor, a small file that says what a contract’s function and its values mean. The device accepts a descriptor only if Ledger has signed it, so the host cannot invent one. The host can simply not send it, and use <code>00</code>.</p>
+<p>The device cannot tell the difference between a contract nobody has described, a server that is down, and a host that is lying. The owner sees the same kind of warning in all three cases.</p>
+<div class="fact" id="fact-2"><b aria-hidden="true">2</b><p><span>Fact 2</span>The host decides how much the device is able to explain.</p></div>
+
+<div class="q"><b>Question 3</b><h3>What does the device show when it has no explanation?</h3></div>
+<p>This is blind signing. If the owner has allowed it in the settings, the device shows a warning and the few items it can always work out. Here is a request that lets a stranger take every token of one kind that the owner has, now or later:</p>
+<pre><i>On the screen</i>
+From      0xYou…
+To        0xToken…
+Max fee   0.002 ETH
+Hash      0x8f3a…
+
+<i>Inside the data, not decoded</i>
+function  approve
+spender   <em>0xAttacker…</em>
+amount    <em>unlimited</em></pre>
+<p>Every line on the screen is true. “To” is the genuine token contract, because that is the contract being called. The attacker’s address is only in the lower half, which nobody is shown.</p>
+<div class="fact" id="fact-3"><b aria-hidden="true">3</b><p><span>Fact 3</span>A screen can be accurate in every line and still not say who gets the money.</p></div>
+
+<div class="q"><b>Question 4</b><h3>Why can the device read a plain payment, but not this?</h3></div>
+<p>Because a transaction has two layers, written by different people. The outer fields are defined by Ethereum and mean the same thing everywhere. The contents of <code>data</code>, known as the calldata, are defined by whoever wrote the contract being called.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Field</th><th scope="col">0.5 ETH to Alice</th><th scope="col">100 USDC to Alice</th></tr></thead><tbody>
+<tr><td><code>to</code></td><td data-l="0.5 ETH to Alice">Alice</td><td data-l="100 USDC to Alice">The USDC contract</td></tr>
+<tr><td><code>value</code></td><td data-l="0.5 ETH to Alice">0.5 ETH</td><td data-l="100 USDC to Alice">0</td></tr>
+<tr><td><code>data</code></td><td data-l="0.5 ETH to Alice">Empty</td><td data-l="100 USDC to Alice"><code>transfer(Alice, 100000000)</code></td></tr>
+</tbody></table></div>
+<div class="fact" id="fact-4"><b aria-hidden="true">4</b><p><span>Fact 4</span>The outer layer can always be read. In a contract call, the meaning is in the inner one.</p></div>
+
+<div class="q"><b>Question 5</b><h3>Does the signature cover the whole transaction?</h3></div>
+<p>Yes: chain, nonce, fee limits, recipient, value, and <code>data</code> to the last byte. Change one bit afterwards and the signature no longer matches the account.</p>
+<p>This is reassuring. Whatever the host does after the signature, it cannot change anything. That is true, and it is the reason the industry trusts the arrangement. It would be reasonable to stop asking here.</p>
+<div class="fact" id="fact-5"><b aria-hidden="true">5</b><p><span>Fact 5</span>After signing, nothing can be altered. The network will accept these exact bytes as the owner’s own instruction.</p></div>
+
+<h2>Part two: one number</h2>
+
+<div class="q"><b>Question 6</b><h3>What is the nonce, and who chooses it?</h3></div>
+<p>The nonce is the transaction’s sequence number. It belongs to the sender; the recipient has no part in it. Ethereum counts the transactions of each sending account. If 42 have been included, numbered 0 to 41, the next must carry 42. It prevents the same signed payment from being run twice.</p>
+<p>The host asks an Ethereum node for the count and writes the number in.</p>
+<div class="fact" id="fact-6"><b aria-hidden="true">6</b><p><span>Fact 6</span>The host chooses the nonce.</p></div>
+
+<div class="q"><b>Question 7</b><h3>Does the device check it?</h3></div>
+<p>It checks that the nonce is a properly formed number. That is all.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Question</th><th scope="col">Checked by the device?</th></tr></thead><tbody>
+<tr><td>Is it a valid number?</td><td data-l="Checked?">Yes</td></tr>
+<tr><td>Is it the next one for this account?</td><td data-l="Checked?">No</td></tr>
+<tr><td>Has the device signed this number before?</td><td data-l="Checked?">No. It keeps no record</td></tr>
+<tr><td>Is it far in the future?</td><td data-l="Checked?">No. There is no limit and no warning</td></tr>
+<tr><td>Is it shown to the owner?</td><td data-l="Checked?">Only if the owner has turned that setting on</td></tr>
+</tbody></table></div>
+<p>This is not careless programming. The count is on the blockchain, and the device has no connection to the blockchain. The only party it could ask is the host. It could keep a record of its own and warn about a jump, which would help a little. <a href="#appendix-nonce">The appendix</a> shows what such a record would catch, and what it would miss.</p>
+<div class="fact" id="fact-7"><b aria-hidden="true">7</b><p><span>Fact 7</span>The device signs whatever number it is given, and remembers nothing.</p></div>
+
+<div class="q"><b>Question 8</b><h3>What happens if the number is not the next one?</h3></div>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Nonce</th><th scope="col">What the network does</th></tr></thead><tbody>
+<tr><td>Lower than the count</td><td data-l="Network">Rejects it. That number is used</td></tr>
+<tr><td>Equal to the count</td><td data-l="Network">Can run it now</td></tr>
+<tr><td>Higher than the count</td><td data-l="Network">Cannot run it <strong>yet</strong></td></tr>
+</tbody></table></div>
+<p>How long is “yet”? An ordinary Ethereum transaction has no expiry date. There is no field for one.</p>
+<div class="fact" id="fact-8"><b aria-hidden="true">8</b><p><span>Fact 8</span>A signature over a future number is valid, and it does not expire.</p></div>
+
+<h2>Read those facts again, together</h2>
+<p>Here my questions changed. I asked: could the software set a large nonce, keep the signature, and carry on as if it had never existed?</p>
+<p>Yes. This is what it looks like. The account’s count is 42.</p>
+<pre><i>Monday</i>
+host → device   SIGN  <em>nonce 60</em>
+                approve <em>0xAttacker</em>,
+                unlimited
+owner           “a routine step”: presses
+device → host   v, r, s   <u>valid</u>
+host → owner    “Failed. Please try again.”
+owner           tries again: nonce 42, done
+
+<i>The next few weeks</i>
+owner           pays, swaps, pays
+                nonce 43, 44, 45 … 59
+                all genuine, all arrive
+
+<i>The day the count reaches 60</i>
+host → network  the transaction from Monday
+network         right key, right number,
+                unaltered: <u>runs it</u></pre>
+<p>Now look for the evidence during those weeks.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Where you look</th><th scope="col">What you find</th></tr></thead><tbody>
+<tr><td>The blockchain</td><td data-l="You find">Nothing. It has never seen the transaction</td></tr>
+<tr><td>The hardware wallet</td><td data-l="You find">Nothing. It keeps no record</td></tr>
+<tr><td>The software wallet</td><td data-l="You find">One failed attempt</td></tr>
+<tr><td>The owner’s memory</td><td data-l="You find">One failed attempt, which was put right a minute later</td></tr>
+</tbody></table></div>
+<p>The owner’s own honest payments move the count to 60. And the number whose purpose is to protect the owner from a repeated payment is what tells the attacker when to act.</p>
+<p>There is a simpler version. The host asks for a payment with nonce 42, reports a failure, and asks for the same payment with nonce 43. The two requests look identical unless the nonce is displayed. The owner believes one payment was made. The host holds two, and both can run.</p>
+<p>It has limits. The owner must press the button once. The fee limit set on Monday must still be high enough. And if another transaction uses number 60 first, the hidden one is dead. But the host chooses the numbers, so it can see that this does not happen.</p>
+<p class="pull">No key was stolen. No code was broken. The device did exactly what it was designed to do.</p>
+
+<h2>Part three: the return trip</h2>
+<div class="q"><b>Question 9</b><h3>Where is the signed transaction between the device and the network?</h3></div>
+<p>Everyone draws this arrangement the same way: an arrow from the host to the device, and an arrow back. All the attention goes to the first arrow. The second looks like the end of the job.</p>
+<p>The device has no network connection, so the signed transaction returns to the host, and the host sends it. In between, the host holds a finished instruction to move the owner’s money. It can:</p>
+<ul>
+<li>send it now, as expected;</li>
+<li>keep it, and send it at a moment that suits somebody else;</li>
+<li>say that it failed, and collect a second one;</li>
+<li>collect several, send some, and drop the others;</li>
+<li>choose who sees it first, including people who trade ahead of it;</li>
+<li>hand it to anyone at all.</li>
+</ul>
+<p>None of this alters a single byte, so Fact <a class="fn" href="#fact-5" aria-label="Fact 5">5</a> gives no protection. The device takes no part in it. It cannot see what was sent, and a signature cannot be called back. The owner can only use up its number first, if the owner knows that it exists and which number it has.</p>
+<div class="fact" id="fact-9"><b aria-hidden="true">9</b><p><span>Fact 9</span>The host is at both ends of the trip. It writes the question, and it keeps the answer.</p></div>
+<p>We buy a hardware wallet because we do not trust the host. Then we give the host the first step and the last.</p>
+
+<h2>Part four: now add contracts</h2>
+<p>Everything so far was one person, one key, one transaction. Large holders do better. They keep funds in a multi-signature wallet such as Safe: a contract that releases money only when enough owners have signed. Bybit needed three. More people, more devices. It is natural to assume that each layer adds protection.</p>
+
+<h3>Six words first</h3>
+<p>The next questions depend on a few words that are often used loosely. Practitioners can skip to Question 10.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Word</th><th scope="col">What it means here</th></tr></thead><tbody>
+<tr><td>Account</td><td data-l="What it means here">An entry on the blockchain that has an address and a balance. There are two kinds: one is controlled by a private key, the other is a contract</td></tr>
+<tr><td>Contract</td><td data-l="What it means here">A program placed on the blockchain. It has four things: an address, a balance, code and storage</td></tr>
+<tr><td>Contract address</td><td data-l="What it means here">Where the contract is found. Requests are sent to it. It says nothing about who wrote the contract or what it does</td></tr>
+<tr><td>Code</td><td data-l="What it means here">The program itself. Once placed, it cannot normally be edited</td></tr>
+<tr><td>Storage</td><td data-l="What it means here">The contract’s own permanent data, kept in numbered positions called <strong>slots</strong>. Only code running as that contract can change it</td></tr>
+<tr><td>Wallet</td><td data-l="What it means here">Two different things. The app on a phone or computer holds no money. A <strong>contract wallet</strong>, such as Safe, is an account on the blockchain, and the money is in it</td></tr>
+</tbody></table></div>
+<p>A Safe wallet is a contract, so it has storage. These are its first slots, from Safe’s published code:</p>
+<pre>slot 0   address of the wallet’s <em>rules</em>
+slot 1   add-on contracts allowed to act
+slot 2   the owners
+slot 3   how many owners there are
+slot 4   how many signatures are needed
+slot 5   the wallet’s nonce</pre>
+<p>Notice slot 0. Code cannot be edited, but storage can. A wallet that may need new rules one day therefore keeps the <em>address</em> of its rules in its storage. Keep that in mind.</p>
+
+<div class="q"><b>Question 10</b><h3>What do the owners of a multi-signature wallet sign?</h3></div>
+<p>Not a transaction. They sign a message addressed to the wallet contract:</p>
+<pre>SafeTx {
+  to         where to act
+  value      Ether to send
+  data       what to do there
+  operation  0 or 1
+  …          gas and refund fields
+  nonce      the wallet’s own count,
+             separate from Ethereum’s
+}</pre>
+<p>At this moment there is no Ethereum transaction. Signing costs nothing and leaves nothing on the blockchain. The signatures are collected off the chain. The message has no expiry field either.</p>
+<div class="fact" id="fact-10"><b aria-hidden="true">10</b><p><span>Fact 10</span>The owners sign a message. The transaction that carries it is made later, by somebody else.</p></div>
+
+<div class="q"><b>Question 11</b><h3>What is <code>operation</code>?</h3></div>
+<p>One digit. It decides whose storage the other contract’s code may change.</p>
+<pre>0  call
+   The other contract runs its code
+   on <u>its own</u> storage.
+
+1  delegatecall
+   Your wallet runs the other contract’s
+   code on <em>your wallet’s</em> storage, with
+   your wallet’s powers.</pre>
+<p>Take a contract whose code says “write this address into slot 0”. It does not say whose slot 0. The digit settles that.</p>
+<pre>              <i>other contract</i>   <i>your wallet</i>
+              <i>slot 0</i>           <i>slot 0</i>
+operation 0   <u>changed</u>          unchanged
+operation 1   unchanged        <em>changed</em></pre>
+<p>The code is the same. The data is the same. With a 0, a stranger’s contract changes itself and does you no harm. With a 1, it changes you.</p>
+<div class="fact" id="fact-11"><b aria-hidden="true">11</b><p><span>Fact 11</span>One digit separates a request from a surrender of control.</p></div>
+
+<div class="q"><b>Question 12</b><h3>What could that code reach?</h3></div>
+<p>Everything in the list of slots above, and the Ether in the wallet. But it needs only slot 0.</p>
+<p>The contract at a Safe wallet’s address contains almost no logic. Whatever arrives, it does this:</p>
+<pre>read slot 0
+delegatecall to the address found there</pre>
+<p>So delegatecall is not an exotic instruction. The wallet performs one every time it is used, to borrow its own rules: who the owners are, how many must sign, how signatures are checked.</p>
+<p>Now let a stranger’s code, running under operation 1, write one new address into slot 0. From the next request onward the wallet borrows its rules from the stranger. The rule requiring three signatures has not been broken. It is no longer there.</p>
+<div class="fact" id="fact-12"><b aria-hidden="true">12</b><p><span>Fact 12</span>A wallet’s rules are only an address in slot 0, and the wallet can be told to change it.</p></div>
+
+<div class="q"><b>Question 13</b><h3>Wouldn’t the function’s name give it away?</h3></div>
+<p>A contract call names its function by four bytes, taken from a hash of the function’s name and the types of its inputs. The author of a contract may choose any name. The attackers called theirs <code>transfer</code>, with the same input types as an ordinary token transfer. The four bytes are therefore the same, <code>a9059cbb</code>, as in millions of honest payments. Inside, the function moved nothing. It wrote to slot 0.</p>
+<div class="fact" id="fact-13"><b aria-hidden="true">13</b><p><span>Fact 13</span>The name of a function is chosen by its author. It is not evidence of what the function does.</p></div>
+
+<div class="q"><b>Question 14</b><h3>Once three owners have signed, who sends it?</h3></div>
+<p>Anyone. The contract checks the signatures, not the sender. Any address on Ethereum can submit it and pay the fee.</p>
+<div class="fact" id="fact-14"><b aria-hidden="true">14</b><p><span>Fact 14</span>With enough signatures in hand, the owners are no longer needed.</p></div>
+
+<p>These are the layers, from the outside in:</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Layer</th><th scope="col">Whose work is it?</th><th scope="col">Does the owner’s device receive it?</th></tr></thead><tbody>
+<tr><td>1. The Ethereum transaction</td><td data-l="Whose work">Whoever sends it</td><td data-l="Received by the device?">No. It does not exist yet</td></tr>
+<tr><td>2. The wallet message</td><td data-l="Whose work">The host writes it, the owners sign it</td><td data-l="Received by the device?">Yes</td></tr>
+<tr><td>3. The call inside <code>data</code></td><td data-l="Whose work">The host</td><td data-l="Received by the device?">Yes, as bytes</td></tr>
+<tr><td>4. The code that the call runs</td><td data-l="Whose work">The author of that contract</td><td data-l="Received by the device?">No. Only its address</td></tr>
+<tr><td>5. The code that takes over in slot 0</td><td data-l="Whose work">Again, its author</td><td data-l="Received by the device?">No. Only an address inside layer 3</td></tr>
+</tbody></table></div>
+<p>Nothing here is a flaw in the usual sense. Each layer is documented, and each is there for a good reason. Owners of a multi-signature wallet sign layer 2, and the money moves in layers 4 and 5.</p>
+
+<h2>Bybit, with nothing left to explain</h2>
+<p>You now have every part. Two days earlier, attackers had altered the web page that Bybit’s signers used, which belonged to Safe. For everyone else in the world it behaved normally. For Bybit’s wallet it did this:</p>
+<pre><i>On the page</i>
+to         Bybit’s working wallet
+value      the Ether being moved
+data       empty
+operation  0
+
+<i>In the message sent for signing</i>
+to         <em>0x9622…7242</em>  attackers’ contract
+value      <em>0</em>
+data       <em>a9059cbb</em> … bdd0…9516
+           reads as “transfer”
+operation  <em>1</em></pre>
+<ol>
+<li><strong>The page builds a different message</strong> and passes it to the signer’s device.<span class="uses"><a href="#fact-1"><b>1</b>The host writes every field</a><a href="#fact-3"><b>3</b>True on screen, and still misleading</a></span></li>
+<li><strong>The signer approves.</strong> The request reads as a transfer. The digit that matters is a 1 where a 0 belongs.<span class="uses"><a href="#fact-11"><b>11</b>One digit gives away control</a><a href="#fact-13"><b>13</b>A name is not evidence</a></span></li>
+<li><strong>The signature comes back to the page.</strong> It is valid. The page puts the original details back and files the routine transfer, with that signature attached, as if nothing had happened.<span class="uses"><a href="#fact-5"><b>5</b>Valid, and cannot be altered</a><a href="#fact-9"><b>9</b>The host is at both ends</a></span></li>
+<li><strong>The next signer opens the record</strong> and finds a routine transfer that a colleague has already approved. The page does it again. And again.</li>
+<li><strong>The attackers have three valid signatures.</strong> They do not wait for Bybit to press the last button. They send the transaction themselves.<span class="uses"><a href="#fact-10"><b>10</b>The owners sign only a message</a><a href="#fact-14"><b>14</b>Anyone can send it</a></span></li>
+<li><strong>Slot 0 now points to the attackers’ contract.</strong> It has a function called <code>sweepETH</code>. They call it, and 401,347 Ether leave.<span class="uses"><a href="#fact-12"><b>12</b>The rules are one address</a></span></li>
+<li><strong>Two minutes later</strong> the altered page is replaced with the clean one.</li>
+</ol>
+<p>Three people checked the screen in front of them. Three devices protected three keys. Three approvals were required and three were given. Every safeguard worked, and the money left through the space between them.</p>
+<h3>What exactly was altered on the return trip?</h3>
+<p>Not the signature. Changing one bit of it, or of the message it covers, would have made it worthless. What the page altered was its own copy of the request, twice: once before the device, and once after.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Item</th><th scope="col">On the way to the device</th><th scope="col">On the way back</th></tr></thead><tbody>
+<tr><td>The request: <code>to</code>, <code>value</code>, <code>data</code>, <code>operation</code>, gas</td><td data-l="To the device">Replaced with the attackers’ values</td><td data-l="Back">Replaced again, with the original values</td></tr>
+<tr><td>The signature</td><td data-l="To the device">Does not exist yet</td><td data-l="Back">Left exactly as the device made it</td></tr>
+<tr><td>The record filed on Safe’s server</td><td data-l="To the device">Nothing filed yet</td><td data-l="Back">The honest request, with a signature that belongs to a different one</td></tr>
+</tbody></table></div>
+<p>So the evidence was in the record from the first signer onward. The signature did not match the transaction it was attached to. According to NCC Group, the server appears to have accepted it without comparing the two. The attackers then needed only to put their own message back together with the three signatures.</p>
+<p class="pull">A signature cannot be altered. Everything the host says about it can.</p>
+
+<h2>The same parts, used differently</h2>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Case</th><th scope="col">What was done with the signature</th></tr></thead><tbody>
+<tr><td>Radiant Capital<br><span class="small">Oct 2024, about $50 million</span></td><td data-l="What was done"><strong>The false failure.</strong> The page showed a normal transaction, then an error. Signers tried again, and each attempt gave the attackers another valid signature. <span class="small"><a href="https://medium.com/@RadiantCapital/radiant-post-mortem-fecd6cd38081">Radiant’s account</a></span>. <a href="wysiwys-2.html">Part 2 tells it hour by hour</a></td></tr>
+<tr><td>Drift Protocol<br><span class="small">Apr 2026, $270 to $285 million</span></td><td data-l="What was done"><strong>The long wait.</strong> On Solana, signed transactions normally expire quickly. A feature called a durable nonce removes the limit. Approvals signed in advance stayed valid for more than a week, then were used in minutes. <span class="small"><a href="https://www.coindesk.com/tech/2026/04/02/how-a-solana-feature-designed-for-convenience-let-an-attacker-drain-usd270-million-from-drift">CoinDesk</a></span></td></tr>
+<tr><td>Binance<br><span class="small">Oct 2026, about $6.3 billion</span></td><td data-l="What was done"><strong>The future numbers.</strong> Fifty authorizations for fifty nonces in a row, so that one was certain to match. No person was deceived here; the exchange’s own system signed. Analysts think they were collected in advance, which is not confirmed. <span class="small"><a href="https://threatmon.io/binance-lost-6-3-billion-without-losing-a-key/">ThreatMon</a>, and our own <a href="heist-4.html">Fifty Signatures</a></span></td></tr>
+</tbody></table></div>
+<p>The method used on Bybit was itself not new. It had taken about $230 million from another exchange seven months earlier. <a href="wysiwys-3.html">Part 3</a> puts the two side by side.</p>
+
+<h2>What Bybit and Safe changed afterward</h2>
+<p>Bybit covered the whole loss, and it has worked hard on its defenses since. These are the measures it and Safe have made public, each set against the facts above.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Measure</th><th scope="col">What it improves</th><th scope="col">What it leaves open</th></tr></thead><tbody>
+<tr><td>Most funds moved out of Safe wallets on the day of the theft</td><td data-l="Improves">Ends the dependence on that supplier’s web page</td><td data-l="Leaves open">Another interface takes its place. Something still writes the request <a class="fn" href="#fact-1" aria-label="Fact 1">1</a></td></tr>
+<tr><td>Security experts supervise the full journey of a transaction</td><td data-l="Improves">More people, better trained</td><td data-l="Leaves open">Three people had already looked. It depends on whether the experts see an independent reading or the same screen <a class="fn" href="#fact-2" aria-label="Fact 2">2</a><a class="fn" href="#fact-3" aria-label="Fact 3">3</a></td></tr>
+<tr><td>Multi-party computation: several parties produce one signature together, and none holds the whole key</td><td data-l="Improves">The key is much harder to steal. If it replaces the contract wallet, there is no slot 0 to overwrite <a class="fn" href="#fact-12" aria-label="Fact 12">12</a></td><td data-l="Leaves open">Bybit’s keys were not stolen. The parties still sign what they are given, and the result is just as valid <a class="fn" href="#fact-5" aria-label="Fact 5">5</a></td></tr>
+<tr><td>Hardware security modules, brought together: tamper-resistant machines that hold keys</td><td data-l="Improves">Protects keys inside the company’s own systems</td><td data-l="Leaves open">A module signs what it is asked to sign, unless it can check the request against rules of its own <a class="fn" href="#fact-5" aria-label="Fact 5">5</a></td></tr>
+<tr><td>One person opens the vault, another signs, and each action is recorded</td><td data-l="Improves">Makes theft by one insider harder. Leaves an audit trail</td><td data-l="Leaves open">In 2025 the record itself was false <a class="fn" href="#fact-9" aria-label="Fact 9">9</a></td></tr>
+<tr><td>Nine audits and more than fifty further measures</td><td data-l="Improves">Cannot be judged from outside; the list is not public</td><td data-l="Leaves open">The same</td></tr>
+<tr><td>Safe’s server now rejects a proposal whose signature does not match</td><td data-l="Improves">Stops the second alteration described above. The next signer would no longer be shown a false record</td><td data-l="Leaves open">The first signer can still be deceived, and altered software need not file anything <a class="fn" href="#fact-9" aria-label="Fact 9">9</a><a class="fn" href="#fact-14" aria-label="Fact 14">14</a></td></tr>
+<tr><td>Cold and hot wallets rebuilt on the assumption that any component can be compromised</td><td data-l="Improves">The right principle, and the most important item here</td><td data-l="Leaves open">No details are public. Bybit has said it will not publish its full report, so as not to help attackers</td></tr>
+</tbody></table></div>
+<p>One detail from the first days is more telling than any of these. About $3 billion of Bybit’s reserves sat in another Safe wallet while Safe had paused its service and customers were withdrawing. Bybit’s own team wrote software to check the transaction signatures itself, and used it to move the money out. Under pressure, they built what had been missing: a check that did not depend on the web page.</p>
+<p>Most of the published measures protect the keys, the people and the procedures. The keys were never lost, and the people followed the procedure. Two questions decide whether the same theft could happen again, and I have found no public answer to either: <strong>who works out what the request will do, independently of the system that wrote it? And who holds the signature between the moment it is made and the moment it is sent?</strong></p>
+<p>Bybit may well have answered both in the part it keeps private. Every other institution with the same arrangement should ask them too.</p>
+
+<h2>The question the wallet industry does not ask</h2>
+<p>Anyone who has used a word processor knows “What You See Is What You Get”. Signing has a stricter version, <strong>WYSIWYS: What You See Is What You Sign</strong>. The phrase is old, it is everywhere, and it belongs to nobody.</p>
+<p>It fits crypto wallets better than anything else I know. Yet I have very rarely heard anyone connect it with the software wallet and hardware wallet they use every day. It is one of the biggest blind spots I have found in this market.</p>
+<p>I think the reason is historical. When people first held their own money on a blockchain, the frightening thing was the private key. Lose it, or let it be copied, and everything was gone. So the industry built a device to protect the key, and it worked. But the key was only the first problem. At Bybit the keys were never touched. What failed was everything around them: who explains the request, and who holds the signature afterward. Most repairs since then add protection to an arrangement designed for the first problem.</p>
+<p>The arrangement also looks like the answer to the question. There are two devices, a separate screen and a physical button, so the matter seems settled. It is not settled. What you see is what the host allowed the device to explain. What you sign is what the host wrote. What happens next is what the host decides.</p>
+<p>The industry’s main response to Bybit is Clear Signing, now looked after by the Ethereum Foundation. It is good work, and Counterseal builds on it. It improves on Facts <a class="fn" href="#fact-2" aria-label="Fact 2">2</a><a class="fn" href="#fact-3" aria-label="Fact 3">3</a><a class="fn" href="#fact-4" aria-label="Fact 4">4</a><a class="fn" href="#fact-13" aria-label="Fact 13">13</a>. These concern whether the signer can read the request. It does not touch Facts <a class="fn" href="#fact-7" aria-label="Fact 7">7</a><a class="fn" href="#fact-8" aria-label="Fact 8">8</a><a class="fn" href="#fact-9" aria-label="Fact 9">9</a><a class="fn" href="#fact-14" aria-label="Fact 14">14</a>.</p>
+<p>The host has two chances, not one. The first is on the way to the device, when it can change what gets signed. The second is on the way back, when it can keep the signature, delay it, collect another, or give a false account of it. The familiar rule deals with the first chance only. It needs a second half:</p>
+<p class="pull">What you see is what you sign. What you sign is what is sent.</p>
+
+<h2>What we changed</h2>
+<p>The round trip cannot be repaired from the device. A better screen improves the first arrow. Nothing on the device improves the second, because by then the device has finished. So Counterseal removes the round trip, and with it the host’s second chance.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Step</th><th scope="col">Software and hardware wallet</th><th scope="col">Counterseal design</th></tr></thead><tbody>
+<tr><td>Who works out what the transaction does?</td><td data-l="Software and hardware wallet">The device, from what the host sends it</td><td class="us" data-l="Counterseal">A smart contract on a blockchain, from the transaction itself</td></tr>
+<tr><td>Where does the owner check it?</td><td data-l="Software and hardware wallet">On a device that depends on the host for its explanation</td><td class="us" data-l="Counterseal">On the Authenticator, which shows the smart contract’s result</td></tr>
+<tr><td>When is it signed?</td><td data-l="Software and hardware wallet">Before it goes back to the host</td><td class="us" data-l="Counterseal">Last, by the smart contract, after the owner approves</td></tr>
+<tr><td>Who holds the signed transaction?</td><td data-l="Software and hardware wallet">The host</td><td class="us" data-l="Counterseal">Not the host. The smart contract sends it out</td></tr>
+</tbody></table></div>
+<p>After the owner approves, the smart contract signs the transaction and sends it out. No step passes through the host. When the signed transaction first appears outside, it is already on its way to the network, and not one byte of it can be changed. The host never had a copy to hold back.</p>
+<p>The host makes a proposal, and its part ends there. It has nothing to keep until the count reaches 60, and no signatures to collect. At Bybit, the altered page could still have shown a routine transfer. The Authenticator would have shown an instruction to run code from an unfamiliar address, before any signature existed. The <a href="bybit-side-by-side.html">side-by-side account</a> follows that transfer step by step.</p>
+
+<h3>And who can change the smart contract?</h3>
+<p>This is the right objection. Moving the work to a smart contract moves the trust there too. So look at how the theft began. According to Safe, attackers took over one developer’s laptop. They used a session that had already passed multi-factor authentication, and with it reached the cloud account that served the web page. One laptop was enough.</p>
+<p>A blockchain does not prevent that by itself. If one developer can replace a contract’s code, one stolen credential is enough there too. What matters is who is allowed to make a change, and how. In the Counterseal design, before any customer’s funds are admitted, that power passes to a public vote:</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Question</th><th scope="col">Safe’s web page, 2025</th><th scope="col">Counterseal design</th></tr></thead><tbody>
+<tr><td>Who could change what signers see?</td><td data-l="Safe’s web page, 2025">Anyone holding a valid cloud session</td><td class="us" data-l="Counterseal design">Only an adopted public proposal can change the smart contract that reads, signs and sends</td></tr>
+<tr><td>What notice was there?</td><td data-l="Safe’s web page, 2025">None</td><td class="us" data-l="Counterseal design">A public voting period, then time for owners to withdraw</td></tr>
+<tr><td>What does one hacked laptop achieve?</td><td data-l="Safe’s web page, 2025">Everything</td><td class="us" data-l="Counterseal design">It can propose. It cannot install</td></tr>
+</tbody></table></div>
+<p>Two limits remain. Voters could adopt a harmful change, and the protection is weaker if a few people hold most of the votes. The waiting period exists for that reason: owners can see a change coming, and leave.</p>
+
+<h2>The payer that cannot look</h2>
+<p>Everything above assumes a person at the button. The primary customer for automatic payments is not a person. It is the AI agent.</p>
+<p>An agent pays often, in small amounts, at any hour. It also reads web pages and messages written by strangers, and any of them may try to give it instructions. With a software and hardware wallet there are two choices. A person presses the button for every payment, so the agent is not automatic. Or the key moves to the host, so the hardware wallet no longer protects anything, and every fact on this page applies with nobody watching.</p>
+<p>“What you see is what you sign” cannot help where nobody sees. The check has to be made before the payments, and enforced where the agent cannot reach:</p>
+<ul>
+<li><strong>The owner approves a rule once,</strong> on the Authenticator: for example, pay this supplier up to 100 USDC each time, and no more than 300 USDC a day.</li>
+<li><strong>The agent supplies only what the rule leaves open,</strong> such as the amount. The smart contract checks it, builds the payment itself, signs it and sends it.</li>
+<li><strong>Anything outside the rule is not paid.</strong> It goes to the owner’s Authenticator for a decision.</li>
+</ul>
+<p>The agent never holds a key, a signature, or the power to change the rule. An agent that has been deceived can waste what the rule allows, and no more. The <a href="wallet.html#agents">agent accounts section</a> describes this in full.</p>
+
+<h2>What this does not solve</h2>
+<ul>
+<li><strong>A person can still approve the wrong thing.</strong> Someone has to read the screen.</li>
+<li><strong>Some contracts cannot yet be put into plain words.</strong> Counterseal marks those as unverified.</li>
+<li><strong>Some services need a signature handed back,</strong> such as a login, a token permission or a trading order. Those are not transactions, and they need their own rules.</li>
+<li><strong>Limits do not make an agent honest.</strong> They set the most that a deceived agent can lose.</li>
+<li><strong>A hacked host can still get in the way.</strong> It can delay or withhold a request. It can stop a payment. It cannot make one.</li>
+<li><strong>The network still has its own part.</strong> After a transaction is sent, its content is fixed, but the network decides when it is included and in what order.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>Bybit’s keys were safe, its devices worked, and its people followed the procedure. The theft needed only two things. The computer that wrote the request also controlled its explanation, and the signature went back to that computer.</p>
+<p>Better keys, better devices and more signers change neither. Counterseal is designed to remove both.</p>
+
+<h2>Ask your own wallet</h2>
+<ol>
+<li>Who writes the bytes I sign, and who tells the device what they mean?</li>
+<li>If the explanation is missing, can I tell why?</li>
+<li>Does the device know whether the nonce is the next one?</li>
+<li>Where does the signature go in the second after it is made?</li>
+<li>If the host says “failed”, how would I know that it is true?</li>
+</ol>
+<hr>
+<h2 id="appendix-nonce" style="scroll-margin-top:90px">Appendix: could the device check the nonce?</h2>
+<p>A reader who builds devices may object to Question 7. A device could remember the numbers it has signed, and flag a gap. That is true, and it would be an improvement. The application I read does not do it. Here is what it would achieve.</p>
+<h3>Whose number is it?</h3>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Kind of nonce</th><th scope="col">Belongs to</th><th scope="col">Enforced by</th></tr></thead><tbody>
+<tr><td>Ordinary Ethereum transaction</td><td data-l="Belongs to">The sending account, with a separate count on each chain</td><td data-l="Enforced by">The network</td></tr>
+<tr><td>Safe wallet message</td><td data-l="Belongs to">The Safe wallet, shared by all its owners</td><td data-l="Enforced by">The wallet’s own code (slot 5)</td></tr>
+<tr><td>Token permit, a signed permission to spend</td><td data-l="Belongs to">Usually the token’s owner, counted inside that token’s contract</td><td data-l="Enforced by">The token contract</td></tr>
+</tbody></table></div>
+<p>A transfer from a Safe wallet therefore involves two: the wallet’s nonce in the message that the owners sign, and the ordinary nonce of whoever submits the transaction.</p>
+<h3>What a record on the device would show</h3>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Requests, in order</th><th scope="col">What the device could say</th></tr></thead><tbody>
+<tr><td>42, then 60</td><td data-l="What the device could say">A gap. Flag it</td></tr>
+<tr><td>60, then 43</td><td data-l="What the device could say">Going backward. Flag it</td></tr>
+<tr><td>42, then 42 again</td><td data-l="What the device could say">A replacement. It may be an honest request to speed up a payment, or an attack</td></tr>
+<tr><td>42, then 43, the same payment twice</td><td data-l="What the device could say"><strong>No gap.</strong> This is the “it failed, try again” method. Only comparing the two payments would catch it</td></tr>
+</tbody></table></div>
+<h3>What it still could not know</h3>
+<ul>
+<li><strong>The true count.</strong> The device knows only what it has signed itself. If the same key is used on another device, a gap may be innocent.</li>
+<li><strong>Where to start.</strong> On a new or restored device, the first transaction has nothing to be compared with.</li>
+<li><strong>When.</strong> An ordinary transaction carries no date, and the device cannot see whether an earlier one was ever sent.</li>
+<li><strong>Whether the host is honest.</strong> The host could supply cryptographic proof of the count at a stated block. The device would still not know whether that block is recent.</li>
+</ul>
+<p>So a device can warn, but it cannot verify. And a transaction with exactly the right number can still be held back by the host.</p>
+<p>A smart contract that is the only signer for an account is in a different position. It keeps the complete record, it can read the chain, and it sends the transaction itself. It can refuse a number that is out of sequence, instead of warning about it.</p>
+<hr>
+<h3>Sources</h3>
+<ul style="font-size:15.5px">
+<li>Device behavior: Ledger’s <code>app-ethereum</code>, version of November 18, 2026: <a href="https://github.com/LedgerHQ/app-ethereum/blob/develop/doc/apdu.md">command specification</a>, <a href="https://github.com/LedgerHQ/app-ethereum/blob/develop/doc/gcs.md">Clear Signing sequence</a>, <a href="https://github.com/LedgerHQ/app-ethereum/blob/develop/src/features/sign_tx/logic_sign_tx.c">transaction handling</a>, <a href="https://github.com/LedgerHQ/app-ethereum/blob/develop/src/nbgl/ui_approve_tx.c">review screen</a>.</li>
+<li>Bybit: <a href="https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/">NCC Group</a>, March 10, 2025 (altered page, changed fields, restored details, submission by the attackers); <a href="https://www.certik.com/resources/blog/bybit-incident-technical-analysis">CertiK</a> (contracts and slot 0); <a href="https://blocksec.com/blog/bybit-incident-a-web2-breach-enables-the-largest-crypto-hack-in-history">BlockSec</a> (structure of the Safe wallet); <a href="https://www.bleepingcomputer.com/news/security/lazarus-hacked-bybit-via-breached-safe-wallet-developer-machine/amp/">BleepingComputer on Sygnia’s findings</a>. The “On the page” half describes the intended transfer in outline; the reports do not print its exact fields. NCC Group also reports that Safe’s service now rejects a proposal whose signature does not match.</li>
+<li>Bybit’s measures: Bybit, <a href="https://www.bybit.com/en/press/post/the-billion-dollar-heist-and-what-it-means-for-crypto-security-bybit-s-security-overhaul-after-hack-blt1f19f674e04f3a86">June 4, 2025</a> (audits, supervision, multi-party computation, hardware security modules) and <a href="https://aapnews.aap.com.au/news/cision20250226AE28105">February 26, 2025</a> (funds moved out of Safe); <a href="https://techwireasia.com/2025/02/bybit-faces-usd-5-billion-in-outflows-following-cryptos-biggest-hack/">Tech Wire Asia</a>, February 24, 2025 (the $3 billion and the checking software); <a href="https://www.coindesk.com/business/2026/11/28/bybit-s-usd1-4-billion-hack-postmortem-is-ready-you-won-t-get-to-see-it">CoinDesk</a>, November 28, 2026 (rebuilt wallets, separated duties, unpublished report). The assessment in the third column is ours.</li>
+<li>Safe’s slots and the two-step contract: Safe’s published code, version of December 23, 2026: <a href="https://github.com/safe-global/safe-smart-account/blob/main/contracts/libraries/SafeStorage.sol">storage layout</a>, <a href="https://github.com/safe-global/safe-smart-account/blob/main/contracts/proxies/SafeProxy.sol">wallet contract</a>.</li>
+<li>How the attack began: <a href="https://decrypt.co/309018">Decrypt</a> on Safe’s own findings. Who can change a contract on the Internet Computer, the blockchain Counterseal uses, and the limits of voting: <a href="https://docs.internetcomputer.org/guides/canister-management/trust-in-canisters/">its documentation</a>.</li>
+<li>Clear Signing: <a href="https://blog.ethereum.org/2026/05/12/clear-signing-announcement">Ethereum Foundation</a>.</li>
+<li>The nonce 60 sequence is an illustration built from the facts above. It is not a reported case.</li>
+</ul>
+<div class="pager"><a href="bybit-side-by-side.html">← Bybit, side by side</a><a href="wysiwys-2.html">Part 2: Please Try Again →</a></div>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="index.html"><svg class="mark" viewBox="13 5.5 61 52.5" aria-hidden="true"><path fill-rule="evenodd" fill="#f80010" d="M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z"/></svg> Counterseal</a><p class="small">A blockchain that runs the wallet for your other blockchains. Plus privacy.</p></div>
+      <div><h4>The Wallet and the Authenticator</h4><a href="wallet.html">How it works</a><a href="wallet.html#submission">After you approve</a><a href="wallet.html#recovery">Recovery</a><a href="wallet.html#who">Who runs it</a><a href="device.html">The Authenticator</a><a href="supply-chain.html">Supply-chain security</a></div>
+      <div><h4>Services and Journal</h4><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="wysiwys.html">What you see is not what you sign</a><a href="heist-1.html">The heists, part 1</a><a href="heist-4.html">The heists, part 4</a></div>
+      <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
+    </div>
+    <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
+    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+  </div>
+</footer>
+<script>
+(function(){function up(){if(location.hash.length>1)return;try{var d=document.documentElement,b=d.style.scrollBehavior;d.style.scrollBehavior="auto";window.scrollTo(0,0);d.style.scrollBehavior=b;}catch(e){}}
+var nv=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};if(nv.type==="back_forward")return;
+up();window.addEventListener("load",function(){up();setTimeout(up,60);setTimeout(up,300);});})();
+</script>
+<script>
+(function(){var links=document.querySelectorAll("header.nav nav a");function page(){var p=location.pathname.split("/").pop()||"index.html";return p;}
+function mark(){var here=page()+location.hash,hit=null;for(var i=0;i<links.length;i++){var h=links[i].getAttribute("href");if(h===here){hit=links[i];}}
+if(!hit){for(var j=0;j<links.length;j++){var g=links[j].getAttribute("href");if(g.indexOf("#")<0&&g===page()){hit=links[j];}}}
+for(var k=0;k<links.length;k++){if(links[k]===hit){links[k].setAttribute("aria-current","page");}else{links[k].removeAttribute("aria-current");}}}
+mark();window.addEventListener("hashchange",mark);
+var brand=document.querySelector("header.nav a.brand");if(brand){brand.addEventListener("click",function(e){if(page()==="index.html"&&!location.hash){e.preventDefault();var d=document.documentElement,b=d.style.scrollBehavior;d.style.scrollBehavior="auto";window.scrollTo(0,0);d.style.scrollBehavior=b;}});}})();
+</script>
+</body></html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Please Try Again · Counterseal Journal</title>
+<meta name="description" content="Radiant Capital, October 2024. Three signers, three hardware wallets, a few failed attempts and about $50 million. How an ordinary error message collected the signatures.">
+<style>.article p.pull{font-size:clamp(24px,3.6vw,32px);line-height:1.2}.article .tablewrap{border:1px solid var(--line)}.article .vs th,.article .vs td{border-left:0;border-right:0}.article h2{margin-top:34px}.q{margin-top:14px;display:flex;flex-direction:column;gap:6px}.q b{font:600 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--seal)}.q h3{font-size:22px;line-height:1.25;margin:0}.article pre{margin:0;overflow-x:auto;background:#10202b;color:#dbe5ec;border-radius:12px;padding:18px 20px;font:400 14px/1.65 var(--mono);tab-size:2}.article pre i{font-style:normal;color:#93a7b5}.article pre em{font-style:normal;font-weight:600;color:#ff8a8d}.article pre u{text-decoration:none;font-weight:600;color:#7fd6a8}.article .fact{display:flex;gap:18px;align-items:center;border:2px solid var(--seal);border-radius:12px;padding:16px 20px;scroll-margin-top:90px}.fact>b{flex:none;width:54px;height:54px;border-radius:50%;background:var(--seal);color:#fff;font:700 24px/54px var(--display);text-align:center}.article .fact p{font-size:18px;line-height:1.45;font-weight:600}.fact p span{display:block;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--seal);margin-bottom:6px}.fact:target{background:#fff1f1}.uses{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 8px}.article .uses a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--seal);border-radius:99px;padding:3px 13px 3px 4px;font-size:14px;line-height:1.3;font-weight:500;color:var(--ink);text-decoration:none}.uses b,.article a.fn{display:inline-block;min-width:25px;height:25px;border-radius:99px;background:var(--seal);color:#fff;font:600 13px/25px var(--mono);text-align:center;text-decoration:none}.article a.fn{margin:0 3px 0 2px;padding:0 5px;min-width:15px;box-sizing:content-box}.article .uses a:hover{background:#fff1f1}.article h3{font-size:22px;margin-top:12px}@media(max-width:760px){.article pre{font-size:12px;padding:14px}}.scene{border-top:1px solid var(--line)}.scene>div{display:grid;grid-template-columns:104px 1fr 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.scene .t{font:600 13px/1.5 var(--mono);color:var(--seal)}.article .scene p{font-size:16px;line-height:1.5;margin:0}.scene .h{padding:10px 0}.scene .h span{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}.scene .b{border-left:3px solid var(--seal);padding-left:14px}@media(max-width:760px){.scene>div{grid-template-columns:1fr;gap:8px}.scene .h{display:none}.scene [data-l]:before{content:attr(data-l);display:block;font:600 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--seal)}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11.5 1.5 64 60'%3E%3Cpath fill-rule='evenodd' fill='%23f80010' d='M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Counterseal home"><svg class="mark" viewBox="13 5.5 61 52.5" aria-hidden="true"><path fill-rule="evenodd" fill="#f80010" d="M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z"/></svg> Counterseal</a>
+<nav aria-label="Pages"><a href="wallet.html">The wallet</a><a href="device.html">The Device</a><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="investors.html">Investors</a><a href="investors.html#contact">Contact</a></nav>
+</div></header>
+<script src="js/menu.js"></script>
+<main id="top">
+<div class="arthead"><div class="wrap">
+<div class="series">Journal · WYSIWYS · Part 2</div>
+<h1>Please Try Again</h1>
+<p class="stand">Radiant Capital lost about $50 million on an ordinary afternoon. The only thing its signers noticed was an error message, one that you have probably seen this month.</p>
+</div></div>
+<article class="article">
+
+<p>Everyone who uses a wallet has seen the message. The transaction failed. Please try again. You sigh, you press the button a second time, and it works. By evening you have forgotten it.</p>
+<p>This is the story of a company where that message was the theft.</p>
+<h2>Five weeks earlier: a file from someone they knew</h2>
+<p>Radiant Capital ran a lending service on several blockchains. At the end of 2023 it held more than $380 million of its users’ money.</p>
+<p>On September 11, 2024, one of its developers received a Telegram message from a former contractor. The contractor was moving into contract auditing, it said, and would like comments on some work. The link led to a site that closely imitated the contractor’s real one. The file was a zipped PDF.</p>
+<p>The PDF opened and looked normal. The developer passed it to colleagues for their opinion, as colleagues do. The message was not from the contractor. Behind the PDF, a hidden program installed itself on several of their Macs. Investigators at Mandiant later attributed it to a North Korean group.</p>
+<p>Nothing happened. For five weeks, nothing happened.</p>
+<h2>Wednesday, October 16: an ordinary afternoon</h2>
+<p>Radiant’s settings were controlled by a multi-signature wallet from Safe. Eleven people could sign on the Arbitrum blockchain, and three had to agree. The three in this story worked in different places. Two used Ledger devices. One used a Trezor.</p>
+<p>The task was routine: adjust some lending limits, then the rate at which rewards are paid. Before we follow the clock, look at what “adjust a lending limit” means to each machine involved.</p>
+<h3>One request, seen in three places</h3>
+<p>A lending service sets a limit for each token: how much of it can be deposited, and how much can be borrowed. Changing a limit is an instruction to a smart contract. Radiant has not published the figures of that day, so the limit here is our example.</p>
+<p><strong>On the web page</strong>, the developer reads something like this:</p>
+<pre>Wallet    Radiant, request no. 230
+Action    set the borrowing limit
+Token     USDC
+Limit     20,000,000</pre>
+<p><strong>What the computer should send</strong> is the same instruction in code. Eight characters name the action. The token and the limit follow, as numbers:</p>
+<pre>d14a0983               set borrow limit
+…af88d065e77c…5831     USDC
+…01312d00              20,000,000</pre>
+<p><strong>What the altered computer sent</strong> was a different instruction, with the same request number:</p>
+<pre><em>f2fde38b</em>               <em>transfer ownership</em>
+<em>…57ba8957ed2f…fbf5</em>     <em>to the attackers</em></pre>
+<p>The first changes one number. The second gives away the contract that controls the whole lending service. The web page went on showing the first.</p>
+<p><strong>On the device</strong>, neither sentence appeared. Radiant says that its Ledgers were “blind signing”. In that mode a Ledger shows two long codes, each a kind of fingerprint calculated from the request. This is how the two requests compare:</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">On the device</th><th scope="col">If the request is honest</th><th scope="col">If it has been replaced</th></tr></thead><tbody>
+<tr><td>Domain hash<br><span class="small">which wallet</span></td><td data-l="If the request is honest"><code>1cf7f9b1…80bf7291</code></td><td data-l="If it has been replaced"><code>1cf7f9b1…80bf7291</code></td></tr>
+<tr><td>Message hash<br><span class="small">which request</span></td><td data-l="If the request is honest"><code>6d89b66b…ffda7eac</code></td><td data-l="If it has been replaced"><code>f3382097…939a6e0b</code></td></tr>
+</tbody></table></div>
+<p>The first code is the same, because the wallet is the same. The second is different, but nothing on the screen says so. A developer sees only one of the two columns, and no device says which one it is. To find out, the developer would have to calculate the code again on another computer.</p>
+<p>So when this story says that “signing fails”, it means this: the developer reads the limit on the page, sees two codes on the device, and presses approve. The device signs. Then the web page reports an error.</p>
+<h3>The afternoon, by the clock</h3>
+<p>The times are UTC, from Radiant’s own report.</p>
+<div class="scene"><div class="h"><span></span><span>What the signer saw</span><span>What was happening</span></div>
+<div><div class="t">15:46</div><p data-l="What the signer saw">The first developer proposes new lending limits as request 230. The page shows the limits. The developer approves on the device, and the page reports an error. The developer tries again. It fails at least three times.</p><p class="b" data-l="What was happening">The page shows “set the limit”. The device is sent “transfer ownership”, also as request 230. If the developer approves, the computer keeps the signature and shows the error.</p></div>
+<div><div class="t">Minutes later</div><p data-l="What the signer saw">The developer suspects the connection to the blockchain, a common cause, switches to another provider and signs again. It works. A note goes to the others in the team’s chat.</p><p class="b" data-l="What was happening">Radiant’s report explains the pattern: an approval on the device, then an error, then a request to sign again. A failed attempt can still leave a valid signature on the computer.</p></div>
+<div><div class="t">17:04</div><p data-l="What the signer saw">A second developer proposes the reward changes. This developer’s wallet software is misbehaving too. Nobody finds that remarkable.</p><p class="b" data-l="What was happening">The attackers need one signature from each of three people. By 17:09 they have all three, for a request that none of the signers ever saw.</p></div>
+<div><div class="t">17:09:18</div><p data-l="What the signer saw">Nothing. No one at Radiant has pressed anything.</p><p class="b" data-l="What was happening">The attackers send their own request 230. It carries the three signatures. It makes them the owner of Radiant’s lending contracts on Arbitrum.</p></div>
+<div><div class="t">17:11</div><p data-l="What the signer saw">Alarms. Automatic pauses begin on some of the chains.</p><p class="b" data-l="What was happening">The attackers take the BNB Chain contracts as well, and empty the lending pools on both chains.</p></div>
+<div><div class="t">3 minutes after</div><p data-l="What the signer saw">The team is trying to understand what it is looking at.</p><p class="b" data-l="What was happening">The hidden program deletes itself from the developers’ computers.</p></div></div>
+<p>About $50 million was gone. The attackers also reached into the wallets of ordinary users, people who had once given Radiant’s contracts permission to move their tokens and had never withdrawn it.</p>
+<h2>They had checked</h2>
+<p>It would be comforting to find the careless step. Radiant’s report lists what the team did:</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">The precaution</th><th scope="col">Did they take it?</th><th scope="col">Why it did not help</th></tr></thead><tbody>
+<tr><td>Hardware wallets</td><td data-l="Did they take it?">Yes, from two makers</td><td data-l="Why it did not help">The devices signed what they were given. For a contract call like this one they could not say what it meant <a class="fn" href="wysiwys.html#fact-3" aria-label="Fact 3 in Part 1">3</a></td></tr>
+<tr><td>Several signers</td><td data-l="Did they take it?">Yes, three of eleven</td><td data-l="Why it did not help">Each looked at a computer that was altered in the same way</td></tr>
+<tr><td>Different places</td><td data-l="Did they take it?">Yes</td><td data-l="Why it did not help">The file had been passed among colleagues</td></tr>
+<tr><td>Simulate every transaction first</td><td data-l="Did they take it?">Yes, at each stage</td><td data-l="Why it did not help">The simulation was given the honest request</td></tr>
+<tr><td>Read the page</td><td data-l="Did they take it?">Yes</td><td data-l="Why it did not help">The page showed the honest request</td></tr>
+</tbody></table></div>
+<p>One sign remained: the errors. Radiant’s report says why nobody stopped for them. Errors like these are common when hardware wallets and Safe are used together.</p>
+<p class="pull"><strong>The only warning they received was the one every wallet user has learned to ignore.</strong></p>
+<h2>Now look at the return trip</h2>
+<p>Two things had to go wrong. The first is familiar: the signers approved something they could not read. The second gets far less attention.</p>
+<p>After each approval, the device handed the signature back to the computer. <a class="fn" href="wysiwys.html#fact-9" aria-label="Fact 9 in Part 1">9</a> At that moment, the computer held something valuable, and the person in front of it had one question: did it work? Only the computer could answer.</p>
+<pre>device → host   : signature <em>valid</em>
+host            : keeps it
+host   → owner  : <em>“Failed. Try again.”</em></pre>
+<p>That false answer did three jobs. It explained why nothing had appeared. It produced another signature. And it turned the only visible symptom of a theft into a small annoyance.</p>
+<p>The attackers needed three people, on three computers, and could not know when each would sign. So they needed somewhere to keep signatures while they waited. The return trip provided it.</p>
+<h2>The same afternoon, without a return trip</h2>
+<p>Suppose the same file had reached the same computers, and the team had been using the arrangement we are designing. The computer can still lie. Here is what the lie would achieve.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Step</th><th scope="col">Radiant, 2024</th><th scope="col">Counterseal design</th></tr></thead><tbody>
+<tr><td>The altered computer sends a different request</td><td data-l="Radiant, 2024">The device receives bytes it cannot explain</td><td data-l="Counterseal design">A smart contract works out what the request does. The Authenticator shows the change of ownership or, if the contract is unknown, says that the meaning could not be verified</td></tr>
+<tr><td>The signer approves</td><td data-l="Radiant, 2024">A signature is made and goes back to the computer</td><td data-l="Counterseal design">An approval goes to the smart contract. The computer receives no signature</td></tr>
+<tr><td>The computer says “failed”</td><td data-l="Radiant, 2024">The signer has no other source</td><td data-l="Counterseal design">The result comes from the smart contract and appears on the Authenticator. If the two disagree, the computer is lying</td></tr>
+<tr><td>The signer tries again</td><td data-l="Radiant, 2024">The attackers may gain another signature</td><td data-l="Counterseal design">It is a new request, shown again. There is nothing to collect</td></tr>
+<tr><td>Three approvals exist</td><td data-l="Radiant, 2024">The attackers hold them and choose the moment</td><td data-l="Counterseal design">The smart contract holds them and sends the transaction itself</td></tr>
+</tbody></table></div>
+<p>An error should be a statement of fact from the party that did the work, with nothing of value attached to it. At Radiant it was a false statement from an altered computer, and the signature stayed there.</p>
+<p>One limit is important. If three people read “transfer ownership” on their own devices and still approve, the ownership is transferred. No design removes that. This one makes sure they are asked the real question, and that a “no”, or a “yes” given to something else, leaves nothing behind.</p>
+<h2>What became of Radiant</h2>
+<p>The money was not recovered. Within weeks, the value held in the service fell from roughly $75 million to about $5 million. The team worked for another eighteen months. On June 1, 2026, Radiant announced that it was closing down.</p>
+<h2>Your own last failed transaction</h2>
+<p>Think of the last time your wallet told you to try again.</p>
+<ul>
+<li>Which program told you that it had failed?</li>
+<li>Had your device already signed by then?</li>
+<li>If so, where is that signature now?</li>
+<li>Whom could you have asked, other than the program that told you?</li>
+</ul>
+<p>In most cases the failure was real and the signature is harmless. The difficulty is that a real failure and a theft in progress look exactly the same.</p>
+<hr>
+<h3>Sources</h3>
+<ul style="font-size:15.5px">
+<li>Radiant Capital: <a href="https://medium.com/@RadiantCapital/radiant-post-mortem-fecd6cd38081">report of October 18, 2024</a> (times, failed attempts, devices, checks, use of open permissions) and <a href="https://medium.com/@RadiantCapital/radiant-capital-incident-update-e56d8c23829e">update of December 6, 2024</a> (the message, the file, removal of traces, Mandiant’s attribution).</li>
+<li>The request shown in three places: the wallet, the contract, the request number and “transfer ownership” are on record (<a href="https://medium.com/@bazzanigianfranco/how-to-not-blind-signing-safe-multi-sign-transactions-with-our-hardware-wallet-abd0cee9226c">F. Bazzani</a>, and Radiant’s report). The honest request is our example: token, limit, name of the action and receiving contract. For the replaced request we used the new owner’s address that Radiant published for BNB Chain. We calculated the codes with Safe’s published formula, so they show how the two compare. They are not copied from the signers’ devices. Radiant’s report does not say what the Trezor displayed; some Trezor models show the parts of such a request one by one, still in code.</li>
+<li>BNB Chain at 17:11 and the pauses: <a href="https://guardian.security/blog/radiant-capital-hack-explained/">Guardian</a>.</li>
+<li>Size and closure: <a href="https://blockchain.news/news/radiant-capital-closes-after-50m-hack">Blockchain.News</a>, <a href="https://cryptonews.net/news/security/32950976/">crypto.news</a> and <a href="https://www.theblock.co/post/403254/unable-to-recover-from-roughly-50-million-hack-radiant-capital-is-winding-down">The Block</a>, June 2026.</li>
+<li>Radiant’s report gives the general method and these times. It does not say which failed attempt produced which signature, so we do not say it either. It does not show the device screens or the new limits. The right-hand column follows the report’s description of the method.</li>
+</ul>
+<div class="pager"><a href="wysiwys.html">← Part 1: What You See Is Not What You Sign</a><a href="wysiwys-3.html">Part 3: The Same Theft, Seven Months Later →</a></div>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="index.html"><svg class="mark" viewBox="13 5.5 61 52.5" aria-hidden="true"><path fill-rule="evenodd" fill="#f80010" d="M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z"/></svg> Counterseal</a><p class="small">A blockchain that runs the wallet for your other blockchains. Plus privacy.</p></div>
+      <div><h4>The Wallet and the Authenticator</h4><a href="wallet.html">How it works</a><a href="wallet.html#submission">After you approve</a><a href="wallet.html#recovery">Recovery</a><a href="wallet.html#who">Who runs it</a><a href="device.html">The Authenticator</a><a href="supply-chain.html">Supply-chain security</a></div>
+      <div><h4>Services and Journal</h4><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="wysiwys.html">What you see is not what you sign</a><a href="heist-1.html">The heists, part 1</a><a href="heist-4.html">The heists, part 4</a></div>
+      <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
+    </div>
+    <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
+    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+  </div>
+</footer>
+<script>
+(function(){function up(){if(location.hash.length>1)return;try{var d=document.documentElement,b=d.style.scrollBehavior;d.style.scrollBehavior="auto";window.scrollTo(0,0);d.style.scrollBehavior=b;}catch(e){}}
+var nv=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};if(nv.type==="back_forward")return;
+up();window.addEventListener("load",function(){up();setTimeout(up,60);setTimeout(up,300);});})();
+</script>
+<script>
+(function(){var links=document.querySelectorAll("header.nav nav a");function page(){var p=location.pathname.split("/").pop()||"index.html";return p;}
+function mark(){var here=page()+location.hash,hit=null;for(var i=0;i<links.length;i++){var h=links[i].getAttribute("href");if(h===here){hit=links[i];}}
+if(!hit){for(var j=0;j<links.length;j++){var g=links[j].getAttribute("href");if(g.indexOf("#")<0&&g===page()){hit=links[j];}}}
+for(var k=0;k<links.length;k++){if(links[k]===hit){links[k].setAttribute("aria-current","page");}else{links[k].removeAttribute("aria-current");}}}
+mark();window.addEventListener("hashchange",mark);
+var brand=document.querySelector("header.nav a.brand");if(brand){brand.addEventListener("click",function(e){if(page()==="index.html"&&!location.hash){e.preventDefault();var d=document.documentElement,b=d.style.scrollBehavior;d.style.scrollBehavior="auto";window.scrollTo(0,0);d.style.scrollBehavior=b;}});}})();
+</script>
+</body></html>

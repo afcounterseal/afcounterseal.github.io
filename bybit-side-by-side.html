@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bybit, side by side · Counterseal</title>
+<meta name="description" content="The same $1.5 billion transaction, run once as it happened at Bybit and once under Counterseal. The difference is not better procedure; it is where the authority sits.">
+<meta property="og:title" content="Bybit, side by side · Counterseal">
+<meta property="og:description" content="The same transaction, run once as it happened at Bybit and once under Counterseal.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11.5 1.5 64 60'%3E%3Cpath fill-rule='evenodd' fill='%23f80010' d='M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav" id="pagetop">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Counterseal home"><svg class="mark" viewBox="13 5.5 61 52.5" aria-hidden="true"><path fill-rule="evenodd" fill="#f80010" d="M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z"/></svg> Counterseal</a>
+    <nav aria-label="Pages"><a href="wallet.html">The wallet</a><a href="device.html">The Device</a><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="investors.html">Investors</a><a href="investors.html#contact">Contact</a></nav>
+  </div>
+</header>
+<script src="js/menu.js"></script>
+
+<main id="top">
+
+<div class="arthead"><div class="wrap">
+  <span class="series">Journal · Side by side</span>
+  <h1>Bybit, side by side.</h1>
+  <p class="stand">The same $1.5 billion transaction, run once as it happened and once under Counterseal. The difference is not a more careful signer. It is where the authority to sign is allowed to sit.</p>
+</div></div>
+
+<div class="article">
+
+  <p>On 21 February 2025 about $1.5 billion in Ether left a Bybit cold wallet. No key was stolen and no blockchain failed. The people who approved the transfer followed their procedure exactly. They approved a transaction that looked correct on their screen and was something else underneath.</p>
+
+  <p>Below is that transaction, step by step, in two columns. On the left, the way it happened. On the right, the same step under Counterseal. The point is not that Counterseal is more careful. It is that the left column's ending follows from where the authority sits — so until that moves, the same attack keeps working. It already has: Binance in October 2026, and Bitget five weeks before it.</p>
+
+  <div class="brief">
+    <b>THE SHORT VERSION</b>
+    <ul>
+      <li>At Bybit, the same computer both <em>showed</em> the transaction and <em>fed</em> the signing device. A changed web page could make the two disagree, and no one saw the real one.</li>
+      <li>Under Counterseal the phone or computer only <em>proposes</em>. The wallet, which runs on a blockchain, works out what the transaction really does from the transaction itself, and the owner confirms that on the Authenticator — a device the host cannot reach.</li>
+      <li>A changed screen can still lie. It cannot pay, because nothing is signed until the owner confirms the real transaction, and the signed transaction never returns to the host.</li>
+    </ul>
+  </div>
+
+  <h2>1 · The request</h2>
+  <p>An owner begins a routine transfer on an ordinary computer. Nothing has gone wrong yet, but a difference is already present: a difference in who is allowed to decide what gets signed.</p>
+  <div class="sq">
+    <div class="sqcol them"><span class="sqlab">As it happened · Safe / Bybit</span><p>The wallet's web page, running in a browser, builds the transaction and is also the screen the signers read it on. One host-controlled surface holds both jobs.</p></div>
+    <div class="sqcol us"><span class="sqlab">Under Counterseal</span><p>The phone or computer composes a proposal and sends it on. It holds no key and has no power to approve, release or execute. Composing and approving are separated from the first step.</p></div>
+  </div>
+
+  <h2>2 · The host is taken over</h2>
+  <p>In both columns, assume the attacker has fully taken over the host. In the real case this was done by changing one file of the wallet's web page, stored with a cloud provider, so that it acted only for Bybit's own accounts. The question is what that takeover can reach.</p>
+  <div class="sq">
+    <div class="sqcol them"><span class="sqlab">As it happened</span><p>The changed page keeps the real transfer on the screen and quietly swaps the transaction sent to the signing device. The lie reaches everything the signer relies on.</p></div>
+    <div class="sqcol us"><span class="sqlab">Under Counterseal</span><p>The host can still lie on its own screen. But it does not decide what the transaction means. The wallet on the blockchain reads the real effect from the transaction itself, no matter what the host claims.</p></div>
+  </div>
+
+  <h2>3 · What you see, and what you sign</h2>
+  <p>This is the heart of it. At Bybit the signing device showed the real transaction only as raw data that no one could read, and the readable screen showed the safe one. Here are the two, as the signers met them.</p>
+  <div class="devices">
+    <div class="dev bad">
+      <span class="tag">On the web page · what the signers saw</span>
+      <div class="screen">
+        <div class="amt">Transfer · cold → warm</div>
+        <div class="row"><span>to</span><span>Bybit (normal)</span></div>
+        <div class="row"><span>action</span><span>standard transfer</span></div>
+        <div class="btns"><span>Reject</span><span>Approve</span></div>
+      </div>
+      <h3>Looks routine.</h3>
+    </div>
+    <div class="dev bad">
+      <span class="tag">In the signing request · what was actually signed</span>
+      <div class="screen">
+        <div class="row"><span>to</span><span>0x9622…7242</span></div>
+        <div class="row"><span>who</span><span>attacker contract</span></div>
+        <div class="row"><span>operation</span><span>1 (delegatecall)</span></div>
+        <div class="row"><span>value</span><span>0 · safeTxGas 45746</span></div>
+        <div class="hash">data 0xa9059cbb… — not human-readable</div>
+      </div>
+      <h3>Something else entirely.</h3>
+    </div>
+  </div>
+  <p>A <code>delegatecall</code> is an instruction that runs another contract's code inside your own wallet. The signers did not catch it, because the device could not put it in plain words. After the signature was taken, the changed page even restored the honest-looking data on the record sent back to the server, so the paperwork looked clean.</p>
+  <div class="sq">
+    <div class="sqcol them"><span class="sqlab">As it happened</span><p>No second place existed to catch the difference. The screen was the only account of the transaction, and the screen had been rewritten.</p></div>
+    <div class="sqcol us"><span class="sqlab">Under Counterseal</span><p>The Authenticator shows what the wallet worked out from the transaction itself, in plain words — and for an unrecognised destination it does not invent a friendly label, it says so and waits. The host's screen and the Authenticator now disagree, and the disagreement is the warning.</p></div>
+  </div>
+
+  <h2>4 · The decision to sign</h2>
+  <p>Who, or what, turns an approval into a signature.</p>
+  <div class="sq">
+    <div class="sqcol them"><span class="sqlab">As it happened</span><p>The signers approved the unreadable request on their hardware wallets without catching the swap. The signature over the attacker's transaction was produced.</p></div>
+    <div class="sqcol us"><span class="sqlab">Under Counterseal</span><p>The wallet signs nothing until the owner confirms, on the Authenticator, the transaction it worked out. Reading the device against what they meant to do, the owner sees a destination they did not intend and rejects. Confirming on a screen is the baseline here, as it was at Bybit — the difference is that the screen now shows the truth.</p></div>
+  </div>
+
+  <h2>5 · Where the money goes</h2>
+  <div class="devices">
+    <div class="dev bad">
+      <span class="tag">As it happened</span>
+      <h3>$1.5 billion drained.</h3>
+      <p style="font-size:15.5px;color:var(--soft)">The approved instruction ran the attacker's code inside the cold wallet and rewrote the wallet's own logic. The funds followed, and the file was removed about two minutes later to cover the trail.</p>
+    </div>
+    <div class="dev good">
+      <span class="tag">Under Counterseal</span>
+      <h3>Nothing moves.</h3>
+      <p style="font-size:15.5px;color:var(--soft)">No signature was produced. The wallet broadcasts a signed transaction itself and never hands it back to the host, so there is no record for a host to make honest-looking again. And because the wallet is shared, one owner catching this contract protects everyone exposed to it.</p>
+    </div>
+  </div>
+
+  <div class="pull">A tampered screen can lie. Under Counterseal it cannot pay.</div>
+
+  <h2>Is this still happening?</h2>
+  <p>The exact change used against Bybit is now blocked at Safe, which rebuilt its systems after the loss. But the opening it used — a host that both shows the transaction and feeds the signer — is not a single bug. It is now the most active way money leaves crypto. A sample, each one a changed page, a hijacked delivery path, or a signing system reached and told to sign:</p>
+  <div class="rows">
+    <div><b>Feb 2025</b><span><strong>Bybit / Safe.</strong> A changed web page led the signers to approve a disguised transaction. About $1.5 billion lost.</span></div>
+    <div><b>Sep 2025</b><span><strong>npm supply chain.</strong> Address-swapping code hidden in software building blocks downloaded over two billion times a week.</span></div>
+    <div><b>Sep 2026</b><span><strong>Bitget.</strong> A back-end system was reached and used to spoof transaction data that triggered the signing process. About $387.5 million, without stealing a key.</span></div>
+    <div><b>Oct 2026</b><span><strong>Binance.</strong> The signing system for the exchange's automated wallets was reached and made to produce valid authorizations. About $6.3 billion, the largest theft on record.</span></div>
+  </div>
+
+  <h2>The lesson</h2>
+  <p>Every ending on the left followed from one arrangement: the power to decide what gets signed sat on, or was fed by, a computer the attacker controlled. Checking harder on that same computer narrows one route and leaves the opening. Counterseal moves the power off it — the host proposes, the wallet on the blockchain decides what the transaction is and signs only after the owner confirms it on the Authenticator, and the signed transaction never comes back to the host.</p>
+
+  <div class="brief">
+    <b>SOURCES</b>
+    <ul>
+      <li>Bybit mechanics and amounts: NCC Group, 10 March 2025 (401,347 ETH; the changed file; the delegatecall; the slot overwrite). SlowMist, February 2025. FBI (about $1.5 billion; attributed to the North Korean group TraderTraitor / Lazarus).</li>
+      <li>Binance, 29 October 2026: about $6.3–6.36 billion across ten blockchains; FBI and TRM Labs attribute it to TraderTraitor / Lazarus. Bitget, September 2026: about $387.5 million; North Korea suspected; no key stolen.</li>
+      <li>Safe's response: Safe rearchitected its systems and paused some integrations after the loss. The opening described here is architectural and industry-wide, not specific to Safe today.</li>
+    </ul>
+  </div>
+
+  <nav class="pager">
+    <a href="heist-1.html">← The heists, Part 1: The Locked Room</a>
+    <a href="journal.html">All Journal articles →</a>
+  </nav>
+
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="index.html"><svg class="mark" viewBox="13 5.5 61 52.5" aria-hidden="true"><path fill-rule="evenodd" fill="#f80010" d="M43.5 6.5L73 57H14ZM43.5 20.5L60.5 50H56L43.5 28.5L31 50H26.5ZM43.5 43.5L47.3 50H39.7Z"/></svg> Counterseal</a><p class="small">A blockchain that runs the wallet for your other blockchains. Plus privacy.</p></div>
+      <div><h4>The Wallet and the Authenticator</h4><a href="wallet.html">How it works</a><a href="wallet.html#submission">After you approve</a><a href="wallet.html#recovery">Recovery</a><a href="wallet.html#who">Who runs it</a><a href="device.html">The Authenticator</a><a href="supply-chain.html">Supply-chain security</a></div>
+      <div><h4>Services and Journal</h4><a href="payments.html">Payments</a><a href="privacy.html">Private Ledger</a><a href="weaving.html">Weaving</a><a href="journal.html">Journal</a><a href="wysiwys.html">What you see is not what you sign</a><a href="heist-1.html">The heists, part 1</a><a href="heist-4.html">The heists, part 4</a></div>
+      <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
+    </div>
+    <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Bitget, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
+    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){function up(){if(location.hash.length>1)return;try{var d=document.documentElement,b=d.style.scrollBehavior;d.style.scrollBehavior="auto";window.scrollTo(0,0);d.style.scrollBehavior=b;}catch(e){}}
+var nv=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};if(nv.type==="back_forward")return;
+up();window.addEventListener("load",function(){up();setTimeout(up,60);setTimeout(up,300);});})();
+</script>
+<script>
+(function(){var links=document.querySelectorAll("header.nav nav a");function page(){var p=location.pathname.split("/").pop()||"index.html";return p;}
+function mark(){var here=page()+location.hash,hit=null;for(var i=0;i<links.length;i++){var h=links[i].getAttribute("href");if(h===here){hit=links[i];}}
+if(!hit){for(var j=0;j<links.length;j++){var g=links[j].getAttribute("href");if(g.indexOf("#")<0&&g===page()){hit=links[j];}}}
+for(var k=0;k<links.length;k++){if(links[k]===hit){links[k].setAttribute("aria-current","page");}else{links[k].removeAttribute("aria-current");}}}
+mark();window.addEventListener("hashchange",mark);})();
+</script>
+</body>
+</html>
