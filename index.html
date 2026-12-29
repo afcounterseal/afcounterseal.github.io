@@ -27,44 +27,6 @@
 <script src="js/menu.js"></script>
 
 <main id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="ctEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d2d8"/><stop offset=".28" stop-color="#5a666e"/><stop offset=".62" stop-color="#2a3339"/><stop offset="1" stop-color="#9aa6ad"/></linearGradient>
-    <linearGradient id="ctBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252d33"/><stop offset="1" stop-color="#0c1114"/></linearGradient>
-    <radialGradient id="ctScr" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#0c3340"/><stop offset=".6" stop-color="#06202a"/><stop offset="1" stop-color="#03131a"/></radialGradient>
-    <linearGradient id="ctGlare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <radialGradient id="ctBtn" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#59646b"/><stop offset=".55" stop-color="#262e33"/><stop offset="1" stop-color="#11161a"/></radialGradient>
-    <filter id="ctGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
-    <filter id="ctSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"/></filter>
-    <clipPath id="ctGlass"><rect x="14" y="14" width="232" height="384" rx="19"/></clipPath>
-  </defs>
-  <symbol id="ct-device" viewBox="0 0 260 440">
-    <ellipse cx="136" cy="420" rx="104" ry="13" fill="#10202b" opacity=".3" filter="url(#ctSoft)"/>
-    <rect x="5" y="6" width="254" height="406" rx="29" fill="#070a0c"/>
-    <rect x="1" y="1" width="254" height="406" rx="29" fill="url(#ctEdge)"/>
-    <rect x="4" y="4" width="248" height="400" rx="26.5" fill="url(#ctBody)"/>
-    <rect x="14" y="14" width="232" height="384" rx="19" fill="#05080a"/>
-    <rect x="20" y="20" width="220" height="300" rx="13" fill="url(#ctScr)"/>
-    <g font-family="IBM Plex Sans, sans-serif">
-      <rect x="34" y="34" width="9" height="8" rx="1.6" fill="#7fd6a4"/><path d="M35.6 34v-2.6a2.9 2.9 0 0 1 5.8 0V34" fill="none" stroke="#7fd6a4" stroke-width="1.5"/>
-      <text x="50" y="42" font-size="11" font-weight="600" fill="#9fc3cc" letter-spacing=".5">COUNTERSEAL</text>
-      <text x="226" y="42" font-size="10.5" fill="#6f909a" text-anchor="end">Verified</text>
-      <text x="34" y="82" font-size="14" fill="#bfe1e8">Send</text>
-      <text x="34" y="118" font-family="Bricolage Grotesque, sans-serif" font-size="33" font-weight="700" fill="#fff" letter-spacing="-.8">250.00</text>
-      <text x="150" y="118" font-size="15" font-weight="600" fill="#8fd0dc">USDC</text>
-      <g stroke="#1c4250" stroke-width="1"><path d="M34 140H226"/><path d="M34 180H226"/><path d="M34 220H226"/><path d="M34 260H226"/></g>
-      <g font-size="11" fill="#6f909a"><text x="34" y="157">To</text><text x="34" y="197">Address</text><text x="34" y="237">Network</text></g>
-      <g font-size="13.5" fill="#e6f4f7" text-anchor="end"><text x="226" y="170">Vendor DCMA</text><text x="226" y="210" font-family="IBM Plex Mono, monospace" font-size="12.5">0x4a33…9fc0</text><text x="226" y="250">Base</text></g>
-      <text x="130" y="296" font-size="11.5" fill="#f2b673" text-anchor="middle">Hold the button to confirm</text>
-    </g>
-    <path d="M14 14H150L52 398H14Z" fill="url(#ctGlare)" clip-path="url(#ctGlass)"/>
-    <circle cx="130" cy="359" r="26" fill="#e8811a" opacity=".75" filter="url(#ctGlow)"/>
-    <circle cx="130" cy="359" r="24" fill="none" stroke="#ffb45e" stroke-width="2.6"/>
-    <circle cx="130" cy="359" r="20" fill="url(#ctBtn)"/>
-    <circle cx="130" cy="359" r="20" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1"/>
-    <path d="M117 350a16 16 0 0 1 17-6" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>
-  </symbol>
-</svg>
 <div class="hero">
   <div class="wrap">
     <div>
@@ -81,9 +43,78 @@
 </div>
 
 <div class="wrap">
+  <figure class="b2fig">
+    <svg viewBox="-6 -8 1090 610" role="img" aria-label="Above, a chain of linked glass blocks: the Internet Computer, one blockchain that runs the wallet for all the others. Each block holds a locked database: private payments, with no public record. Your wallet is inside. On the left, a device: you approve on it, and only then does the wallet sign. Below stand the public blockchains, Bitcoin, Ethereum, Solana, Base and others, and signed transactions go down to them."><text x="296" y="22" fill="#a94f00" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" text-anchor="middle" font-size="25" style="text-anchor: start">+ 1: private payments, shielded ledger</text><text x="534" y="77" fill="#2c5aa0" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" text-anchor="middle" font-size="25" style="text-anchor: start">Your wallet inside</text><defs><linearGradient id="rim" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8995a0"></stop><stop offset=".3" stop-color="#f4f7f9"></stop><stop offset=".65" stop-color="#b9c3cb"></stop><stop offset="1" stop-color="#7c8994"></stop></linearGradient><linearGradient id="face" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#cdd6dd"></stop></linearGradient></defs><image href="img/internet-computer-chain.webp" x="282" y="101" width="796" height="218"></image><g transform="translate(296 49)">
+
+<path d="M69.5606 33.234C63.7777 33.234 57.6722 29.4534 54.6754 26.711C51.3977 23.7104 42.3941 13.9438 42.3543 13.9002C36.4499 7.31258 28.511 0 20.5911 0C11.0523 0 2.73196 6.60657 0.568359 15.3578C0.733476 14.7808 3.76631 6.76409 15.1499 6.76409C20.9328 6.76409 27.0383 10.5447 30.035 13.2872C33.3127 16.2877 42.3163 26.0543 42.3562 26.0979C48.2605 32.6855 56.1994 39.9981 64.1212 39.9981C73.66 39.9981 81.9785 33.3915 84.144 24.6404C83.9789 25.2173 80.946 33.234 69.5625 33.234H69.5606Z" fill="#29AAE1"></path>
+<path d="M42.3534 26.0998C42.3326 26.0752 39.74 23.2644 36.8325 20.1974C35.261 22.063 32.9968 24.6043 30.3948 26.8837C25.5438 31.1349 22.3914 32.027 20.5884 32.027C13.7864 32.027 8.23691 26.6312 8.23691 20C8.23691 13.3688 13.7788 8.01481 20.5884 7.97306C20.8351 7.97306 21.135 7.99773 21.4956 8.06226C19.4497 7.27653 17.2766 6.7641 15.1471 6.7641C3.76737 6.7641 0.73454 14.777 0.567525 15.3578C0.199334 16.8495 0.00195312 18.402 0.00195312 20C0.00195312 31.0287 9.09855 40 20.4423 40C25.1718 40 30.4688 37.5764 35.9234 32.7937C38.5026 30.5333 40.7383 28.1154 42.418 26.172C42.3971 26.1473 42.3743 26.1245 42.3534 26.0998Z" fill="url(#paint0_linear_9598_62140)"></path>
+<path d="M42.3536 13.9002C42.3745 13.9248 44.967 16.7356 47.8746 19.8026C49.446 17.937 51.7102 15.3957 54.3122 13.1163C59.1632 8.86506 62.3156 7.97305 64.1186 7.97305C70.9207 7.97305 76.4701 13.3688 76.4701 20C76.4701 26.5933 70.9283 31.9852 64.1186 32.027C63.8719 32.027 63.572 32.0023 63.2114 31.9377C65.2574 32.7235 67.4305 33.2359 69.5599 33.2359C80.9416 33.2359 83.9744 25.223 84.1414 24.6422C84.5096 23.1505 84.707 21.598 84.707 20C84.707 8.97134 75.4623 0 64.1186 0C59.3891 0 54.2401 2.42361 48.7837 7.2063C46.2044 9.46669 43.9687 11.8846 42.2891 13.8281C42.3099 13.8527 42.3327 13.8755 42.3536 13.9002Z" fill="url(#paint1_linear_9598_62140)"></path>
+<g fill="#181818">
+  <path d="M93.9102 17.5973V0.516235H98.5125V17.5973H93.9102Z" ></path>
+  <path d="M111.256 17.5973L105.329 7.45493V17.5973H100.873V0.516235H106.077L111.401 9.79124V0.516235H115.882V17.5973H111.256Z" ></path>
+  <path d="M126.29 4.7808V17.5973H121.761V4.7808H116.846V0.516235H131.228V4.7808H126.29Z" ></path>
+  <path d="M132.193 17.5973V0.516235H143.131V4.4183H136.674V7.11711H142.552V10.8749H136.674V13.6212H143.178V17.5954H132.193V17.5973Z" ></path>
+  <path d="M144.937 17.5973V0.516235H152.14C155.609 0.516235 157.873 2.82977 157.873 6.00874C157.873 8.32227 156.596 10.0323 154.717 10.7781L157.946 17.5954H153.055L150.356 11.4045H149.416V17.5954H144.936L144.937 17.5973ZM151.297 7.937C152.647 7.937 153.345 7.16645 153.345 6.08276C153.345 4.99906 152.647 4.25129 151.297 4.25129H149.418V7.937H151.297Z" ></path>
+  <path d="M169.559 17.5973L163.632 7.45493V17.5973H159.176V0.516235H164.38L169.703 9.79124V0.516235H174.184V17.5973H169.559Z" ></path>
+  <path d="M176.156 17.5973V0.516235H187.094V4.4183H180.637V7.11711H186.515V10.8749H180.637V13.6212H187.141V17.5954H176.156V17.5973Z" ></path>
+  <path d="M197.336 4.7808V17.5973H192.808V4.7808H187.893V0.516235H202.275V4.7808H197.336Z" ></path>
+  <path d="M96.8855 30.6985C96.8855 33.5415 98.9087 35.1794 100.981 35.1794C103.342 35.1794 104.354 33.7104 104.716 32.5053L108.956 33.7332C108.282 36.2631 106.016 39.5882 100.958 39.5882C96.2118 39.5882 92.2129 36.1435 92.2129 30.7231C92.2129 25.3027 96.2839 21.7859 100.911 21.7859C105.826 21.7859 108.066 24.7732 108.764 27.3278L104.597 28.7493C104.283 27.6163 103.369 26.1226 100.958 26.1226C99.0301 26.1226 96.8874 27.5916 96.8874 30.7004L96.8855 30.6985Z" ></path>
+  <path d="M117.725 21.7859C122.423 21.7859 126.495 25.1585 126.495 30.7004C126.495 36.2422 122.424 39.6148 117.725 39.6148C113.026 39.6148 108.955 36.2422 108.955 30.7004C108.955 25.1585 113.026 21.7859 117.725 21.7859ZM117.725 35.2534C119.726 35.2534 121.846 33.8319 121.846 30.6757C121.846 27.5195 119.726 26.1473 117.725 26.1473C115.725 26.1473 113.605 27.5688 113.605 30.6757C113.605 33.7825 115.725 35.2534 117.725 35.2534Z" ></path>
+  <path d="M143.02 39.2276V28.6506L139.285 39.2276H135.718L132.008 28.7721V39.2276H127.719V22.1465H133.718L137.548 32.5546L141.209 22.1465H147.377V39.2276H143.016H143.02Z" ></path>
+  <path d="M153.834 33.3973V39.2276H149.354V22.1465H156.171C159.737 22.1465 162.17 24.4829 162.17 27.7833C162.17 31.0837 159.737 33.3973 156.171 33.3973H153.834ZM155.594 29.6622C156.774 29.6622 157.642 28.9638 157.642 27.808C157.642 26.6521 156.774 25.929 155.594 25.929H153.859V29.6641H155.594V29.6622Z" ></path>
+  <path d="M163.062 32.9645V22.1465H167.568V32.8184C167.568 34.5056 168.435 35.3957 169.929 35.3957C171.423 35.3957 172.265 34.5037 172.265 32.8184V22.1465H176.771V32.9645C176.771 37.2519 173.903 39.6148 169.929 39.6148C165.955 39.6148 163.062 37.2538 163.062 32.9645Z" ></path>
+  <path d="M187.01 26.4111V39.2276H182.482V26.4111H177.566V22.1465H191.949V26.4111H187.01Z" ></path>
+  <path d="M192.912 39.2276V22.1465H203.85V26.0486H197.393V28.7474H203.271V32.5052H197.393V35.2515H203.897V39.2257H192.912V39.2276Z" ></path>
+  <path d="M205.658 39.2276V22.1465H212.861C216.33 22.1465 218.594 24.4601 218.594 27.6391C218.594 29.9526 217.317 31.6626 215.438 32.4085L218.666 39.2257H213.775L211.077 33.0348H210.137V39.2257H205.656L205.658 39.2276ZM212.018 29.5673C213.367 29.5673 214.066 28.7968 214.066 27.7131C214.066 26.6294 213.367 25.8816 212.018 25.8816H210.139V29.5673H212.018Z" ></path>
+</g>
+<defs>
+<linearGradient id="paint0_linear_9598_62140" x1="31.2622" y1="37.3828" x2="3.40487" y2="8.53484" gradientUnits="userSpaceOnUse">
+<stop offset="0.22" stop-color="#EC1E79"></stop>
+<stop offset="0.89" stop-color="#522784"></stop>
+</linearGradient>
+<linearGradient id="paint1_linear_9598_62140" x1="53.4278" y1="2.63428" x2="81.2851" y2="31.4823" gradientUnits="userSpaceOnUse">
+<stop offset="0.21" stop-color="#F05A24"></stop>
+<stop offset="0.68" stop-color="#FAAF3B"></stop>
+</linearGradient>
+</defs>
+</g><g fill="none" stroke="#4a7fcb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M292 322v4a8 8 0 0 0 8 8H1060a8 8 0 0 0 8 -8v-4"></path><path d="M680 334V412M350 442V424a12 12 0 0 1 12 -12H998a12 12 0 0 1 12 12V442"></path><path d="M515 412V442"></path><path d="M680 412V442"></path><path d="M845 412V442"></path><path d="M344 436l6 6.5 6-6.5"></path><path d="M509 436l6 6.5 6-6.5"></path><path d="M674 436l6 6.5 6-6.5"></path><path d="M839 436l6 6.5 6-6.5"></path><path d="M1004 436l6 6.5 6-6.5"></path></g><defs><linearGradient id="pill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b9ce4"></stop><stop offset="1" stop-color="#3767b3"></stop></linearGradient><filter id="soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1f3d6d" flood-opacity=".18"></feDropShadow></filter></defs><rect x="624.0" y="352" width="112" height="38" rx="19" fill="url(#pill)" filter="url(#soft)"></rect><text x="680" y="378" fill="#ffffff" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" text-anchor="middle" font-size="20">Signed</text><circle cx="350" cy="492" r="39" fill="#ffffff" stroke="#dbe2e8" stroke-width="1" filter="url(#soft)"></circle><g transform="translate(321.0 463.0) scale(2.4167)"><path fill="#F7931A" d="M18.763 10.236c.279-1.895-1.155-2.905-3.131-3.591l.64-2.553-1.56-.389-.623 2.49-1.245-.297.631-2.508L11.915 3l-.641 2.562-.992-.234v-.01l-2.157-.54-.415 1.668s1.155.272 1.137.28c.631.163.74.578.722.903l-.723 2.923.163.054-.171-.036-1.02 4.087c-.072.19-.27.478-.712.36.018.028-1.128-.27-1.128-.27l-.776 1.778 2.03.505 1.11.289-.65 2.59 1.56.387.633-2.562 1.253.324-.64 2.554 1.56.388.641-2.59c2.662.505 4.665.307 5.505-2.102.676-1.94-.037-3.05-1.435-3.79 1.02-.225 1.786-.902 1.985-2.282zm-3.564 4.999c-.479 1.94-3.745.884-4.8.63l.857-3.436c1.055.27 4.448.784 3.943 2.796zm.478-5.026c-.433 1.76-3.158.866-4.033.65l.775-3.113c.885.217 3.718.632 3.258 2.463"></path></g><text x="350" y="554" fill="#0f1c26" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Bitcoin</text><circle cx="515" cy="492" r="39" fill="#ffffff" stroke="#dbe2e8" stroke-width="1" filter="url(#soft)"></circle><g transform="translate(486.0 463.0) scale(2.4167)"><path fill="#8FFCF3" d="M12 3v6.651l5.625 2.516z"></path><path fill="#CABCF8" d="m12 3-5.625 9.166L12 9.653z"></path><path fill="#CBA7F5" d="M12 16.478V21l5.625-7.784z"></path><path fill="#74A0F3" d="M12 21v-4.522l-5.625-3.262z"></path><path fill="#CBA7F5" d="m12 15.43 5.625-3.263L12 9.652z"></path><path fill="#74A0F3" d="M6.375 12.167 12 15.43V9.652z"></path><path fill="#202699" fill-rule="evenodd" d="m12 15.43-5.625-3.263L12 3l5.624 9.166zm-5.252-3.528 5.161-8.41v6.114zm-.077.229 5.238-2.327v5.364zm5.418-2.327v5.364l5.234-3.037zm0-.198 5.161 2.296-5.161-8.41z"></path><path fill="#202699" fill-rule="evenodd" d="m12 16.406-5.625-3.195L12 21l5.624-7.79zm-4.995-2.633 4.904 2.79v4.005zm5.084 2.79v4.005l4.905-6.795z"></path></g><text x="515" y="554" fill="#0f1c26" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Ethereum</text><circle cx="680" cy="492" r="39" fill="#ffffff" stroke="#dbe2e8" stroke-width="1" filter="url(#soft)"></circle><g transform="translate(655.0 467.0) scale(2.0833)"><path fill="url(#nbsolana__a)" d="M18.413 7.902a.62.62 0 0 1-.411.163H3.58c-.512 0-.77-.585-.416-.928l2.369-2.284a.6.6 0 0 1 .41-.169H20.42c.517 0 .77.59.41.935z"></path><path fill="url(#nbsolana__b)" d="M18.413 19.158a.62.62 0 0 1-.411.158H3.58c-.512 0-.77-.58-.416-.923l2.369-2.29a.6.6 0 0 1 .41-.163H20.42c.517 0 .77.586.41.928z"></path><path fill="url(#nbsolana__c)" d="M18.413 10.473a.62.62 0 0 0-.411-.158H3.58c-.512 0-.77.58-.416.923l2.369 2.29c.111.103.257.16.41.163H20.42c.517 0 .77-.586.41-.928z"></path><defs><linearGradient id="nbsolana__a" x1="3.001" x2="21.459" y1="55.041" y2="54.871" gradientUnits="userSpaceOnUse"><stop stop-color="#599DB0"></stop><stop offset="1" stop-color="#47F8C3"></stop></linearGradient><linearGradient id="nbsolana__b" x1="3.001" x2="21.341" y1="9.168" y2="9.027" gradientUnits="userSpaceOnUse"><stop stop-color="#C44FE2"></stop><stop offset="1" stop-color="#73B0D0"></stop></linearGradient><linearGradient id="nbsolana__c" x1="4.036" x2="20.303" y1="12.003" y2="12.003" gradientUnits="userSpaceOnUse"><stop stop-color="#778CBF"></stop><stop offset="1" stop-color="#5DCDC9"></stop></linearGradient></defs></g><text x="680" y="554" fill="#0f1c26" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Solana</text><circle cx="845" cy="492" r="39" fill="#ffffff" stroke="#dbe2e8" stroke-width="1" filter="url(#soft)"></circle><g transform="translate(820.0 467.0) scale(2.0833)"><path fill="#00F" d="M3 4.706c0-.585 0-.877.11-1.101.106-.215.28-.39.496-.495C3.83 3 4.122 3 4.706 3h14.588c.585 0 .876 0 1.101.11.215.105.389.28.494.495.111.225.111.517.111 1.101v14.588c0 .585 0 .876-.11 1.101-.106.215-.28.389-.495.494-.225.111-.517.111-1.101.111H4.706c-.585 0-.876 0-1.101-.11a1.08 1.08 0 0 1-.494-.495C3 20.17 3 19.878 3 19.294z"></path></g><text x="845" y="554" fill="#0f1c26" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Base</text><circle cx="1010" cy="492" r="39" fill="#ffffff" stroke="#dbe2e8" stroke-width="1" filter="url(#soft)"></circle><circle cx="995" cy="492" r="5" fill="#52606b"></circle><circle cx="1010" cy="492" r="5" fill="#52606b"></circle><circle cx="1025" cy="492" r="5" fill="#52606b"></circle><text x="1010" y="554" fill="#0f1c26" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">and others</text><text x="680" y="592" fill="#3f4c56" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" text-anchor="middle" font-size="25">Settlement Chains</text><defs><linearGradient id="ctEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d2d8"></stop><stop offset=".28" stop-color="#5a666e"></stop><stop offset=".62" stop-color="#2a3339"></stop><stop offset="1" stop-color="#9aa6ad"></stop></linearGradient>
+    <linearGradient id="ctBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252d33"></stop><stop offset="1" stop-color="#0c1114"></stop></linearGradient>
+    <radialGradient id="ctScr" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#0c3340"></stop><stop offset=".6" stop-color="#06202a"></stop><stop offset="1" stop-color="#03131a"></stop></radialGradient>
+    <linearGradient id="ctGlare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"></stop><stop offset=".45" stop-color="#fff" stop-opacity=".03"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+    <radialGradient id="ctBtn" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#59646b"></stop><stop offset=".55" stop-color="#262e33"></stop><stop offset="1" stop-color="#11161a"></stop></radialGradient>
+    <filter id="ctGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
+    <filter id="ctSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"></feGaussianBlur></filter>
+    <clipPath id="ctGlass"><rect x="14" y="14" width="232" height="384" rx="19"></rect></clipPath></defs><g transform="translate(0 95) scale(.56)">
+    <ellipse cx="136" cy="420" rx="104" ry="13" fill="#10202b" opacity=".3" filter="url(#ctSoft)"></ellipse>
+    <rect x="5" y="6" width="254" height="406" rx="29" fill="#070a0c"></rect>
+    <rect x="1" y="1" width="254" height="406" rx="29" fill="url(#ctEdge)"></rect>
+    <rect x="4" y="4" width="248" height="400" rx="26.5" fill="url(#ctBody)"></rect>
+    <rect x="14" y="14" width="232" height="384" rx="19" fill="#05080a"></rect>
+    <rect x="20" y="20" width="220" height="300" rx="13" fill="url(#ctScr)"></rect>
+    <g font-family="IBM Plex Sans, sans-serif">
+      <rect x="34" y="34" width="9" height="8" rx="1.6" fill="#7fd6a4"></rect><path d="M35.6 34v-2.6a2.9 2.9 0 0 1 5.8 0V34" fill="none" stroke="#7fd6a4" stroke-width="1.5"></path>
+      <text x="50" y="42" font-size="11" font-weight="600" fill="#9fc3cc" letter-spacing=".5">COUNTERSEAL</text>
+      <text x="226" y="42" font-size="10.5" fill="#6f909a" text-anchor="end">Verified</text>
+      <text x="34" y="82" font-size="14" fill="#bfe1e8">Send</text>
+      <text x="34" y="118" font-family="Bricolage Grotesque, sans-serif" font-size="33" font-weight="700" fill="#fff" letter-spacing="-.8">250.00</text>
+      <text x="150" y="118" font-size="15" font-weight="600" fill="#8fd0dc">USDC</text>
+      <g stroke="#1c4250" stroke-width="1"><path d="M34 140H226"></path><path d="M34 180H226"></path><path d="M34 220H226"></path><path d="M34 260H226"></path></g>
+      <g font-size="11" fill="#6f909a"><text x="34" y="157">To</text><text x="34" y="197">Address</text><text x="34" y="237">Network</text></g>
+      <g font-size="13.5" fill="#e6f4f7" text-anchor="end"><text x="226" y="170">Vendor DCMA</text><text x="226" y="210" font-family="IBM Plex Mono, monospace" font-size="12.5">0x4a33…9fc0</text><text x="226" y="250">Base</text></g>
+      <text x="130" y="296" font-size="11.5" fill="#f2b673" text-anchor="middle">Hold the button to confirm</text>
+    </g>
+    <path d="M14 14H150L52 398H14Z" fill="url(#ctGlare)" clip-path="url(#ctGlass)"></path>
+    <circle cx="130" cy="359" r="26" fill="#e8811a" opacity=".75" filter="url(#ctGlow)"></circle>
+    <circle cx="130" cy="359" r="24" fill="none" stroke="#ffb45e" stroke-width="2.6"></circle>
+    <circle cx="130" cy="359" r="20" fill="url(#ctBtn)"></circle>
+    <circle cx="130" cy="359" r="20" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1"></circle>
+    <path d="M117 350a16 16 0 0 1 17-6" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"></path>
+  </g><text x="73" y="357" fill="#0f1c26" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" text-anchor="middle" font-size="22">Authenticator</text><path d="M172 210H272M263 202L272.5 210L263 218" fill="none" stroke="#4a7fcb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><text x="220" y="173" fill="#2c5aa0" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" text-anchor="middle" font-size="20">You</text><text x="220" y="196" fill="#2c5aa0" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" text-anchor="middle" font-size="20">approve</text></svg>
+    <figcaption>You approve on your own device. The signing key is held in shares by <a href="wallet.html#network">independent machines in many countries</a>, and no single machine can sign alone. Your assets settle on their own chains.</figcaption>
+  </figure>
   <div class="decode">
-    <div><b>Blockchain</b><span><strong>Where your assets are.</strong> Bitcoin, Ethereum, Solana and most other major chains.</span></div>
-    <div><b><span class="dim">Blockchain</span><sup>2</sup></b><span><strong>Where your wallet runs.</strong> On a second blockchain, the Internet Computer, and not on your phone or on a company's servers.</span></div>
+    <div><b>Blockchain</b><span><strong>Where your assets are.</strong> Bitcoin, Ethereum, Solana and most other major chains, with stablecoins such as USDC and USDT.</span></div>
+    <div><b><span class="dim">Blockchain</span><sup>2</sup></b><span><strong>Where your wallet runs.</strong> On one blockchain that serves all the others, the Internet Computer, and not on your phone or on a company's servers.</span></div>
     <div><b>+ 1</b><span><strong>What you gain.</strong> Payments inside Counterseal leave no record on any public chain.</span></div>
   </div>
 </div>
@@ -121,42 +152,6 @@
       <div class="callout" style="border-left-color:var(--sun)"><p><strong>Counterseal adds a third place — and it changes what the simple device can do.</strong> The heavy, ever-changing work moves onto a blockchain: powerful, not your phone or computer, and not a server any one company controls. The phone is reduced to proposing. The device stays simple — a hardware wallet, or Counterseal's own Authenticator, which holds no seed phrase at all — and the power it lacks now lives in a place built to hold it: plain-language reading of any transaction on any chain, kept current in real time; every blockchain and new standard integrated once, for everyone; and a defense that many devices share.</p></div>
       <div class="callout" style="border-left-color:var(--seal)"><p><strong>No one defends alone.</strong> The third place is common ground, and its first shared resource is the Clear Signing repository — the definitions that turn any chain's transactions into plain words, kept current and held in common by everyone who uses them. Crypto owners have been isolated targets, picked off one at a time. On shared ground they become a community that defends itself, with shared resources and a shared watch. The supply-chain defense below is the same idea applied to the devices themselves.</p></div>
       <div class="callout" style="border-left-color:var(--alarm)"><p><strong>And the device itself?</strong> Any hardware wallet can be altered before it reaches its owner, and the owner cannot tell. Counterseal is built on that assumption. An Authenticator holds no private key that can move your money, so an altered one cannot pay by itself. Counterseal can test it at any time, and it cannot tell a test from a real payment. Each one caught counts against its batch, and when catches from unrelated accounts point at one batch, every subscriber who holds a device from it is protected. <a href="supply-chain.html"><strong>Turn the device into a spy catcher.</strong> Supply-chain security&nbsp;→</a></p></div>
-      <figure class="mapfig">
-        <svg viewBox="0 0 520 548" role="img" aria-label="Bitcoin, Ethereum, Solana, Base, Arbitrum, BNB Chain and many more blockchains connect to one wallet that runs on a blockchain. Below it, a hardware device shows a payment waiting for confirmation.">
-          <defs>
-            <linearGradient id="hx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0141a"/><stop offset="1" stop-color="#9c0a10"/></linearGradient>
-            <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#10202b" flood-opacity=".18"/></filter>
-          </defs>
-          <g stroke="#7b93a6" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" fill="none">
-            <path d="M260 190 L163.6 75.1"/><path d="M260 190 L260.0 40.0"/><path d="M260 190 L356.4 75.1"/><path d="M260 190 L115.1 151.2"/><path d="M260 190 L404.9 151.2"/><path d="M260 190 L119.0 241.3"/><path d="M260 190 L401.0 241.3"/>
-          </g>
-          <path d="M260 262 L260 312" stroke="#e8811a" stroke-width="4" stroke-linecap="round"/>
-          <g filter="url(#sh)" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="14" text-anchor="middle" fill="#fff">
-            <circle cx="163.6" cy="75.1" r="29" fill="#f7931a"/><text x="163.6" y="80.1" fill="#fff">BTC</text>
-            <circle cx="260.0" cy="40.0" r="29" fill="#627eea"/><text x="260.0" y="45.0" fill="#fff">ETH</text>
-            <circle cx="356.4" cy="75.1" r="29" fill="#9945ff"/><text x="356.4" y="80.1" fill="#fff">SOL</text>
-            <circle cx="115.1" cy="151.2" r="29" fill="#0052ff"/><text x="115.1" y="156.2" fill="#fff">BASE</text>
-            <circle cx="404.9" cy="151.2" r="29" fill="#213147"/><text x="404.9" y="156.2" fill="#fff">ARB</text>
-            <circle cx="119.0" cy="241.3" r="29" fill="#f0b90b"/><text x="119.0" y="246.3" fill="#1a1205">BNB</text>
-          </g>
-          <g>
-            <circle cx="401.0" cy="241.3" r="29" fill="#fff" stroke="#10202b" stroke-width="2" stroke-dasharray="4 5"/>
-            <text x="401.0" y="240.3" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#10202b">+ many</text>
-            <text x="401.0" y="254.3" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#10202b">more</text>
-            
-          </g>
-          <g filter="url(#sh)">
-            <path d="M260 112 L328 151 L328 229 L260 268 L192 229 L192 151 Z" fill="url(#hx)"/>
-            <text x="260" y="182" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#fff">A blockchain</text>
-            <text x="260" y="204" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#e2f3f6">your wallet runs here</text>
-            <text x="260" y="221" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#e2f3f6">(Internet Computer)</text>
-          </g>
-          <use href="#ct-device" x="196" y="318" width="128" height="217"/>
-          <text x="348" y="416" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#10202b">You confirm on</text>
-          <text x="348" y="434" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#10202b">your own device</text>
-        </svg>
-        <figcaption>The third place. Your assets, including stablecoins such as USDC and USDT, stay on their own chains: Bitcoin, Ethereum, Solana and most other chains. The wallet's work runs on a second blockchain. The device in your hand shows the result and takes your decision.</figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -263,7 +258,7 @@
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+    <p class="small legal site-version">Website version 0.111 · December 28, 2026</p>
   </div>
 </footer>
 

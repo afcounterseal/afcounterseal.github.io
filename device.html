@@ -114,8 +114,8 @@
         </div>
       </div>
       <figure>
-        <img loading="lazy" decoding="async" src="img/fig-2-2.jpg" alt="What each Bybit signer saw. On the left, the wallet web page: readable but forged, showing a routine transfer from cold wallet to warm wallet. On the right, the hardware signing device: honest but unreadable, showing raw data in which one field, operation 1, turned a payment into a takeover.">
-        <figcaption>What each Bybit signer saw in February 2025. The readable display was forged, and the honest display was unreadable. Illustrative reconstruction from <a href="heist-2.html">Part 2 of the series</a>.</figcaption>
+        <img loading="lazy" decoding="async" src="img/fig-2-2.jpg" alt="What each Bybit signer had to go on. On the left, the altered wallet web page shows an ordinary payment from the cold wallet to the warm wallet. On the right, the hardware wallet shows one code of 64 characters, beginning b3476d06. The code stood for an instruction to run the attackers’ contract as the wallet itself. Had one digit of the request been different, the takeover would have failed, but the code would only have looked like another code.">
+        <figcaption>What each Bybit signer had to go on in February 2025. The readable display was false, and the true display was unreadable. The code is the real one; the screens are drawings. From <a href="heist-2.html">Part 2 of the series</a>.</figcaption>
       </figure>
       <div class="callout"><p><strong>Where the decoding happens matters.</strong> A hacked phone or computer can decode a transaction falsely. A shared cloud service can be changed by an attacker. A small device has too little memory to decode complex transactions, and it should stay isolated from the network. So Counterseal decodes on a blockchain and displays on the device. Counterseal supports Clear Signing (the open ERC-7730 standard) on Ethereum-compatible chains, and applies the same full decoding on the other chains it supports.</p></div>
       <h3 style="margin-top:28px;font-size:24px">What if the Authenticator itself was tampered with?</h3>
@@ -168,7 +168,7 @@
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+    <p class="small legal site-version">Website version 0.111 · December 28, 2026</p>
   </div>
 </footer>
 

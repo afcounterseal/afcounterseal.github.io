@@ -157,36 +157,20 @@ routine transfer</em> while sending the device bytes that do something
 entirely different. The human reads the honest sentence; the device
 receives the malicious paragraph. Both events really happen. They are
 simply not the same event.</p>
-<p>Now — and this is the objection any careful reader should raise — the
-hardware device is not blind. It has its own screen, and it shows what
-it is actually about to sign, derived from the real bytes, not from the
-web app. So why didn’t <em>that</em> screen save them? If the web app
+<p>Now — and this is the objection any careful reader should raise — the hardware device has its own screen, and that screen was not altered. What it displays comes from what it is actually about to sign, not from the web app’s picture of it. So why didn’t <em>that</em> screen save them? If the web app
 lied, surely the device told the truth.</p>
 <p>Here is the uncomfortable answer, and it is the hinge of the whole
 modern problem. There were <em>two</em> displays, and neither did the
 job alone. The web app’s display was rich and readable — and forged. The
-device’s display was honest — and unreadable. A Safe transaction is a
-nested thing: the device saw an <code>execTransaction</code> wrapper,
-and the dangerous cargo — a single field flipped to
-<em>delegatecall</em>, pointing at an unfamiliar contract — was buried
-inside it, in a form the device could not translate into a human
-sentence. As the forensic analysis put it, the standard signing format
-simply cannot decode complex nested operations into readable language;
-what the device could show was technically the truth and practically a
-wall of undecoded data. So the signer faced a choice between a
+device’s display was honest — and unreadable. The public record shows how little the device had to work with. All three Bybit signatures are of a type in which the device signs a single code of 64 characters, calculated from the whole request. The dangerous part — one field set to <em>delegatecall</em>, pointing at an unfamiliar contract — had disappeared into that code before it reached the device. No device can work backwards from the code to the request. What it could show was technically the truth and practically meaningless. Bybit’s CEO, who signed last, said afterwards that the device had shown “<a href="https://www.americanbanker.com/news/how-north-korean-hackers-stole-1-5b-in-ethereum-from-bybit">a lot of code</a>” and not the destination. So the signer faced a choice between a
 convincing, readable lie and an honest, illegible blob — and, as Bybit’s
 own CEO later acknowledged, the truth on the device’s trusted screen was
 not fully checked before signing. Why would it be? The web app had
-already told a complete, familiar story. The device’s screen, even
-consulted carefully, would have shown data most people on earth could
-not parse as <em>this hands over your wallet.</em></p>
+already told a complete, familiar story. The device’s screen, even consulted carefully, could not have told anyone <em>this hands over your wallet.</em></p>
 <figure>
-<img src="img/fig-2-2.jpg" alt="The forged, readable wallet web page beside the honest, unreadable hardware device screen.">
+<img src="img/fig-2-2.jpg" alt="What each Bybit signer had to go on. On the left, the altered wallet web page shows an ordinary payment from the cold wallet to the warm wallet. On the right, the hardware wallet shows one code of 64 characters, beginning b3476d06. The code stood for an instruction to run the attackers’ contract as the wallet itself. Had one digit of the request been different, the takeover would have failed, but the code would only have looked like another code.">
 <figcaption>
-Figure 2.2. Two displays, and neither was enough. The web page was
-readable and forged; the device was honest and unreadable. A single
-field — operation 0 or 1 — separated a payment from a takeover.
-Illustrative reconstruction.
+Figure 2.2. Two displays, and neither was enough. The web page was readable and false; the device was honest and unreadable. The code on the device is the real one, from the <a href="https://www.maxavery.org/blog/blind-signing-what-you-approve-and-what-you-sign/">public record of the transaction</a>, and we calculated it again to check. The two screens are drawings.
 </figcaption>
 </figure>
 <p>That is the trap in one sentence: the readable display was not
@@ -198,14 +182,10 @@ the one the human believed.</p>
 “The readable display was not trustworthy, and the trustworthy display
 was not readable.”
 </div>
-<p>And lest the device’s <code>operation: 1</code> be dismissed as a red
-flag any diligent signer should have caught: the forensic analysis notes
-that Bybit had legitimately used a delegatecall transaction before. So
-even a signer who noticed the flag had a ready, innocent explanation for
-it — <em>we’ve done this before</em> — which is precisely how a
+<p>Suppose the device had been able to display <code>operation: 1</code>. Would a diligent signer have caught it? The forensic analysis notes
+that Bybit had legitimately used a delegatecall transaction before. So even a signer who saw the flag would have had a ready, innocent explanation for it — <em>we’ve done this before</em> — which is precisely how a
 genuinely anomalous instruction hides inside the memory of a routine
-one. The one signal that might have screamed was both buried and
-plausibly deniable.</p>
+one. The one signal that might have screamed never reached the screen, and would have been plausibly deniable if it had.</p>
 <p>What Bybit’s signers actually signed was not a transfer at all.
 Hidden in the bytes was an instruction to use a Safe feature called
 <strong>delegatecall</strong> — a legitimate, documented, widely used
@@ -459,7 +439,7 @@ re-verified against primary sources before publication.</em></p>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+    <p class="small legal site-version">Website version 0.111 · December 28, 2026</p>
   </div>
 </footer>
 <script>

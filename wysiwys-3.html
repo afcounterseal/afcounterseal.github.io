@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Same Theft, Seven Months Later · Counterseal Journal</title>
-<meta name="description" content="WazirX lost about $230 million in July 2024. Bybit lost $1.5 billion in February 2025, by the same method, in the same make of wallet. Why did the lesson not travel?">
+<title>Three Failed Transfers · Counterseal Journal</title>
+<meta name="description" content="WazirX lost about $230 million after three transfers that failed. The failures were part of the theft. Seven months later the same method took $1.5 billion from Bybit.">
 <style>.article p.pull{font-size:clamp(24px,3.6vw,32px);line-height:1.2}.article .tablewrap{border:1px solid var(--line)}.article .vs th,.article .vs td{border-left:0;border-right:0}.article h2{margin-top:34px}.q{margin-top:14px;display:flex;flex-direction:column;gap:6px}.q b{font:600 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--seal)}.q h3{font-size:22px;line-height:1.25;margin:0}.article pre{margin:0;overflow-x:auto;background:#10202b;color:#dbe5ec;border-radius:12px;padding:18px 20px;font:400 14px/1.65 var(--mono);tab-size:2}.article pre i{font-style:normal;color:#93a7b5}.article pre em{font-style:normal;font-weight:600;color:#ff8a8d}.article pre u{text-decoration:none;font-weight:600;color:#7fd6a8}.article .fact{display:flex;gap:18px;align-items:center;border:2px solid var(--seal);border-radius:12px;padding:16px 20px;scroll-margin-top:90px}.fact>b{flex:none;width:54px;height:54px;border-radius:50%;background:var(--seal);color:#fff;font:700 24px/54px var(--display);text-align:center}.article .fact p{font-size:18px;line-height:1.45;font-weight:600}.fact p span{display:block;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--seal);margin-bottom:6px}.fact:target{background:#fff1f1}.uses{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 8px}.article .uses a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--seal);border-radius:99px;padding:3px 13px 3px 4px;font-size:14px;line-height:1.3;font-weight:500;color:var(--ink);text-decoration:none}.uses b,.article a.fn{display:inline-block;min-width:25px;height:25px;border-radius:99px;background:var(--seal);color:#fff;font:600 13px/25px var(--mono);text-align:center;text-decoration:none}.article a.fn{margin:0 3px 0 2px;padding:0 5px;min-width:15px;box-sizing:content-box}.article .uses a:hover{background:#fff1f1}.article h3{font-size:22px;margin-top:12px}@media(max-width:760px){.article pre{font-size:12px;padding:14px}}.scene{border-top:1px solid var(--line)}.scene>div{display:grid;grid-template-columns:104px 1fr 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.scene .t{font:600 13px/1.5 var(--mono);color:var(--seal)}.article .scene p{font-size:16px;line-height:1.5;margin:0}.scene .h{padding:10px 0}.scene .h span{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}.scene .b{border-left:3px solid var(--seal);padding-left:14px}@media(max-width:760px){.scene>div{grid-template-columns:1fr;gap:8px}.scene .h{display:none}.scene [data-l]:before{content:attr(data-l);display:block;font:600 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--seal)}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,96 +23,48 @@
 <main id="top">
 <div class="arthead"><div class="wrap">
 <div class="series">Journal · WYSIWYS · Part 3</div>
-<h1>The Same Theft, Seven Months Later</h1>
-<p class="stand">WazirX was robbed in July 2024, and the method was published within days. In February 2025 it worked again, at Bybit, for six times as much. Why did the lesson not travel?</p>
+<h1>Three Failed Transfers</h1>
+<p class="stand">At WazirX, the failures were not a warning that something had gone wrong. They were how the theft worked.</p>
 </div></div>
 <article class="article">
-
-<p>On July 18, 2024, attackers took about $230 million from WazirX, then one of India’s largest crypto exchanges. They did it by changing one address inside the exchange’s wallet.</p>
-<p>On February 21, 2025, attackers took about $1.5 billion from Bybit. They did it by changing the same address, in the same position, in the same make of wallet.</p>
-<p>The first theft was public within hours. The method was explained in detail within days. This is the story of both, and of the seven months between them.</p>
-<h2>Thursday, July 18, 2024: three transfers that failed</h2>
-<p>WazirX kept customers’ money in a Safe wallet: a contract on the blockchain that pays out only when enough people sign. Four signatures were needed. Three came from WazirX staff, each with a hardware wallet. The fourth came from Liminal, an outside custody company whose task was the final check. Payments could go only to addresses approved in advance.</p>
-<p>The three signers were in three different places, on three separate internet connections. Each opened Liminal’s site from a saved link and passed a second login step.</p>
-<div class="scene"><div class="h"><span></span><span>What the signer saw</span><span>What was happening</span></div>
-<div><div class="t">10:08</div><p data-l="What the signer saw">The first signer sends GALA tokens to an approved address. The screen shows the right token and the right address. The signer approves on the device. An error appears.</p><p class="b" data-l="What was happening">The device was given a different message. Liminal’s server compares the two, finds that they do not match, and rejects the transfer. But the signature already exists. <strong>The attackers have one.</strong></p></div>
-<div><div class="t">Next</div><p data-l="What the signer saw">A second signer tries a GALA transfer. Again the screen is correct. Again an error.</p><p class="b" data-l="What was happening">The same substitution, and the same rejection. <strong>Two.</strong></p></div>
-<div><div class="t">Then</div><p data-l="What the signer saw">A transfer of USDT, about $500,000. Two signers approve, then the third. It goes out to the blockchain, and fails there.</p><p class="b" data-l="What was happening">The first two signatures are genuine this time. The third signer’s device was given the other message, so that signature does not fit this transfer. It fits the attackers’. <strong>Three.</strong></p></div>
-<div><div class="t">Last</div><p data-l="What the signer saw">No signer is asked for anything.</p><p class="b" data-l="What was happening">The attackers’ message goes to Liminal with three valid signatures from the right people. Liminal’s system adds the fourth.</p></div>
-<div><div class="t">After that</div><p data-l="What the signer saw">The balance begins to fall.</p><p class="b" data-l="What was happening">The wallet now follows the attackers’ rules. They need no more signatures.</p></div></div>
-<p>Three failed transfers. No money had moved, so there seemed to be nothing to investigate.</p>
-<h3>Why the failures were necessary</h3>
-<p>Every message signed for a Safe wallet carries the wallet’s own sequence number, the nonce. <a class="fn" href="wysiwys.html#fact-6" aria-label="Fact 6 in Part 1">6</a> All the attackers’ signatures were for number 1718. If just one of the three transfers had succeeded, the wallet would have moved on to 1719, and the collected signatures would have become worthless.</p>
-<p>So the transfers had to fail. Each failure delivered a signature, and also kept the earlier ones alive. <a class="fn" href="wysiwys.html#fact-8" aria-label="Fact 8 in Part 1">8</a></p>
-<p>Notice something else. The errors were genuine. Liminal’s server had correctly seen that something was wrong, twice. But by then the signature had returned to the machine that asked for it, and a true error cannot call a signature back. According to an analysis by the custody company Cobo, the server recorded the mismatch as suspicious, but the signers were not promptly told.</p>
-<h3>What the fourth message did</h3>
-<p>A Safe wallet keeps the address of its own rules in its first storage position, slot 0. <a class="fn" href="wysiwys.html#fact-12" aria-label="Fact 12 in Part 1">12</a> A message to the wallet also contains one digit, <code>operation</code>. A 0 means “call that contract”. A 1 means “run that contract’s code as if it were mine”. <a class="fn" href="wysiwys.html#fact-11" aria-label="Fact 11 in Part 1">11</a></p>
-<pre>operation   <em>1</em>
-effect      slot 0 = <em>attackers’ rules</em></pre>
-<p>The wallet had carried out 1,719 successful transactions in its life. This was the only one with a 1.</p>
-<h3>What it cost</h3>
-<p>About 45 percent of the platform’s crypto assets were gone. Withdrawals stopped that day, and trading three days later. Some 4.3 million people became creditors in a court case in Singapore. The exchange reopened on October 24, 2025, fifteen months after three failed transfers.</p>
-<p>WazirX and Liminal still disagree about whose computers were altered, and each has an outside review that supports its view. For this story it does not matter. The signatures were valid, and the wallet obeyed them.</p>
-<h2>The seven months between</h2>
-<p>By the end of July 2024, anybody could read how it was done. An engineer in this field would have taken three lessons from it:</p>
-<ol>
-<li>A 1 in <code>operation</code> is a rare event, and deserves a full stop.</li>
-<li>Nothing should write to slot 0 without a separate, deliberate decision.</li>
-<li>What the page shows and what the device signs must be compared by something that does not depend on the page.</li>
-</ol>
-<p>Safe even had a place for the first two. Since version 1.3.0, a Safe wallet can be given a <strong>guard</strong>, a small contract that inspects every transaction and can refuse it. WazirX’s wallet had none installed.</p>
-<p>So who applied the lessons to all the other Safe wallets? Nobody could. Each one is a separate contract, owned and managed by whoever created it. Each owner had to hear about WazirX, understand it, decide that it applied to them, obtain and check a guard, and collect the signatures to install it.</p>
-<p>Bybit’s wallet was older. It ran version 1.1.1, which has no place for a guard. Bybit would first have had to move its wallet to a newer version.</p>
-<h2>Friday, February 21, 2025: a transfer that succeeded</h2>
-<div class="scene"><div class="h"><span></span><span>What the signer saw</span><span>What was happening</span></div>
-<div><div class="t">Two days before</div><p data-l="What the signer saw">Safe’s web page looks and works as it always has.</p><p class="b" data-l="What was happening">The page has been altered at Safe itself. For everyone else it behaves normally. It waits for Bybit’s wallet.</p></div>
-<div><div class="t">The transfer</div><p data-l="What the signer saw">The first of three signers opens a routine transfer from the cold wallet to the working wallet. Address and amount are correct. The signer approves.</p><p class="b" data-l="What was happening">The page gives the device another message. In it, <code>operation</code> is 1.</p></div>
-<div><div class="t">Next</div><p data-l="What the signer saw">The second and third signers see a routine transfer that a colleague has already approved. They approve it.</p><p class="b" data-l="What was happening">The page puts the honest details back after each signature, so the record looks right. <strong>One, two, three.</strong></p></div>
-<div><div class="t">Then</div><p data-l="What the signer saw">No one is asked for anything more.</p><p class="b" data-l="What was happening">The attackers send the message themselves. Slot 0 now holds the address of their rules.</p></div>
-<div><div class="t">Minutes later</div><p data-l="What the signer saw">401,347 Ether leave the wallet.</p><p class="b" data-l="What was happening">The altered page has already been replaced with the clean one.</p></div></div>
-<p>At WazirX the signers saw failures. At Bybit they saw success. Underneath, it was the same theft.</p>
-<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col"></th><th scope="col">WazirX, July 2024</th><th scope="col">Bybit, February 2025</th></tr></thead><tbody>
-<tr><td>Loss</td><td data-l="WazirX, July 2024">About $230 million</td><td data-l="Bybit, February 2025">About $1.5 billion</td></tr>
-<tr><td>Wallet</td><td data-l="WazirX, July 2024">Safe</td><td data-l="Bybit, February 2025">Safe</td></tr>
-<tr><td>Signers’ devices</td><td data-l="WazirX, July 2024">Hardware wallets</td><td data-l="Bybit, February 2025">Hardware wallets</td></tr>
-<tr><td>On the screen</td><td data-l="WazirX, July 2024">Ordinary token transfers</td><td data-l="Bybit, February 2025">An ordinary Ether transfer</td></tr>
-<tr><td>In the message</td><td data-l="WazirX, July 2024"><code>operation</code> 1</td><td data-l="Bybit, February 2025"><code>operation</code> 1</td></tr>
-<tr><td>What it changed</td><td data-l="WazirX, July 2024">Slot 0</td><td data-l="Bybit, February 2025">Slot 0</td></tr>
-<tr><td>How the signatures were gathered</td><td data-l="WazirX, July 2024">Behind failed transfers</td><td data-l="Bybit, February 2025">Behind a false record</td></tr>
-<tr><td>Guard</td><td data-l="WazirX, July 2024">Possible, not installed</td><td data-l="Bybit, February 2025">Not possible in that version</td></tr>
-</tbody></table></div>
-<h2>What was shared, and what was not</h2>
-<p>Customers of Safe do share something. They share the web page, the servers behind it, and the published rules that most wallets follow. That is how one altered page could reach any of them.</p>
-<p>What they did not share was protection. The settings, the guard, the version and the knowledge of last summer’s theft were each owner’s own business.</p>
-<p class="pull"><strong>The part that could harm everyone was shared. The part that could protect everyone was not.</strong></p>
-<p>This is not a criticism of Safe’s code, in which no flaw was found, or only of Safe. Each owner of a hardware wallet is in the same position. The explanations a device needs are published for everyone, but they reach each device separately, through that owner’s own computer. <a class="fn" href="wysiwys.html#fact-2" aria-label="Fact 2 in Part 1">2</a></p>
-<h2>Sharing the checks, not the money</h2>
-<p>In the Counterseal design, every account has its own addresses, its own rules and its own Authenticator. The work of understanding and checking a transaction is done once, in one place that serves them all: a smart contract on a blockchain.</p>
-<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">After a theft like WazirX</th><th scope="col">Separate wallets</th><th scope="col">Counterseal design</th></tr></thead><tbody>
-<tr><td>A check for the new method is written</td><td data-l="Separate wallets">Each owner must find it and install it</td><td data-l="Counterseal design">It is added once, and applies to every account</td></tr>
-<tr><td>An owner has not heard the news</td><td data-l="Separate wallets">Stays exposed</td><td data-l="Counterseal design">Is protected like the others</td></tr>
-<tr><td>A wallet is several versions old</td><td data-l="Separate wallets">Common. Bybit’s was</td><td data-l="Counterseal design">The current version reaches every account. No owner has to move a wallet</td></tr>
-<tr><td>A contract is explained for the first time</td><td data-l="Separate wallets">Each device needs to receive the explanation</td><td data-l="Counterseal design">The explanation is reviewed once, and used for all</td></tr>
-<tr><td>A business has no security team</td><td data-l="Separate wallets">It has what it can arrange for itself</td><td data-l="Counterseal design">It has the same checks as the largest</td></tr>
-</tbody></table></div>
-<p>Two limits come with this. Someone still has to notice the first theft and write the check. Sharing carries a lesson to everyone; it does not learn it for them.</p>
-<p>And a mistake in something shared is shared too, exactly as Safe’s page was. That is why it matters so much who may change it. Safe’s page could be changed with one stolen login. In our design, before customers’ funds are admitted, a change needs an adopted public proposal, and owners have notice before it takes effect. <a href="wysiwys.html">Part 1</a> compares the two.</p>
-<h2>Which month are you in?</h2>
-<p>Every company that holds money in this way is somewhere in the seven months: after a theft that has been explained, and before one that has not happened yet.</p>
+<p>On July 18, 2024, three transfers failed at WazirX, then one of India’s largest crypto exchanges. No money had moved, so there seemed to be nothing to investigate. Then about $230 million was gone.</p>
+<h2>What failed, and what it left behind</h2>
+<p>WazirX kept customers’ money in a Safe wallet: a contract on the blockchain that pays out only when enough people sign. It needed four signatures: three from WazirX staff, each with a hardware wallet, and one from Liminal, an outside custody company.</p>
+<div class="scene"><div class="h"><span></span><span>What the signers saw</span><span>What the attackers gained</span></div>
+<div><div class="t">First transfer</div><p data-l="What the signers saw">The correct token and address. Then an error.</p><p class="b" data-l="What the attackers gained"><strong>One signature.</strong></p></div>
+<div><div class="t">Second transfer</div><p data-l="What the signers saw">The same. Then an error.</p><p class="b" data-l="What the attackers gained"><strong>Two.</strong></p></div>
+<div><div class="t">Third transfer</div><p data-l="What the signers saw">Three approvals. Then a failure on the blockchain.</p><p class="b" data-l="What the attackers gained"><strong>Three.</strong></p></div>
+<div><div class="t">Afterwards</div><p data-l="What the signers saw">Nothing.</p><p class="b" data-l="What the attackers gained">Liminal’s system added <strong>the fourth</strong>.</p></div></div>
+<p>Each time, one device had been given a different message from the one on the screen.</p>
+<h2>The failures were necessary</h2>
+<p>Every message to a Safe wallet carries a sequence number, the nonce. <a class="fn" href="wysiwys.html#fact-6" aria-label="Fact 6 in Part 1">6</a> All the attackers’ signatures were for number 1718. Had one of the three transfers succeeded, the wallet would have moved on to 1719, and the signatures would have been worthless.</p>
+<p>So the transfers had to fail. Each failure delivered a signature, and kept the earlier ones alive. <a class="fn" href="wysiwys.html#fact-8" aria-label="Fact 8 in Part 1">8</a></p>
+<p>The first two errors were even genuine. Liminal’s server saw that the signature did not match the transfer, and rejected it. But the signature had already returned to the computer.</p>
+<p class="pull"><strong>A true error cannot call a signature back.</strong></p>
+<h2>One digit</h2>
+<p>The attackers’ message did not move any money. It replaced the wallet’s rules with their own. <a class="fn" href="wysiwys.html#fact-12" aria-label="Fact 12 in Part 1">12</a> What made that possible was one digit, <code>operation</code>, set to 1 instead of 0. <a class="fn" href="wysiwys.html#fact-11" aria-label="Fact 11 in Part 1">11</a></p>
+<pre>operation  <em>1</em>
+effect     wallet’s rules = <em>attackers’ rules</em></pre>
+<p>Of the 1,719 successful transactions in the wallet’s life, this was the only one with a 1.</p>
+<h2>Seven months later</h2>
+<p>By the end of that July, anyone could read how it was done. On February 21, 2025, the same digit and the same replacement of rules took about $1.5 billion from Bybit. There, the transfer appeared to succeed. <a href="wysiwys.html">Part 1</a> tells that story.</p>
+<p>Why had the lesson not reached Bybit? Because nobody’s job was to deliver it. Every Safe wallet is a separate contract with its own owner. Each owner had to hear the news, understand it, find a protection and install it. Bybit’s version was so old that it had no place for one.</p>
+<h2>Two things to change</h2>
+<p><strong>Remove the return trip.</strong> In the Counterseal design, the computer proposes, and its part ends. No signature comes back, so a failed transfer leaves nothing behind. <a href="wysiwys-2.html">Part 2</a> explains why.</p>
+<p><strong>Share the checks.</strong> Transactions are understood and checked in one place that serves every account. When a new method of theft is discovered, the check is written once and protects everyone, including the owner who never heard the news.</p>
+<p>No architecture guarantees perfect code. Someone must still notice the first theft, and a shared mistake is shared too. That is why the code must be open, and why no single company may change it quietly.</p>
+<h2>Ask yourself</h2>
 <ul>
-<li>Which version is your wallet contract, and who checks?</li>
-<li>Does anything refuse a transaction with <code>operation</code> 1, or does a person have to notice it?</li>
-<li>When three transfers failed last month, did anyone ask where the signatures went?</li>
+<li>When a transfer failed last month, did anyone ask where the signatures went?</li>
 <li>After Bybit, what did you change? Who told you that you needed to?</li>
 </ul>
 <hr>
 <h3>Sources</h3>
 <ul style="font-size:15.5px">
-<li>WazirX, sequence of July 18: Liminal’s account, in <a href="https://www.businessworld.in/article/what-happened-at-wazirx-liminal-custody-provides-inside-details-526685">BW Businessworld</a> (time zone of 10:08 not stated); <a href="https://paragraph.com/@ayc/a-deep-dive-of-the-dollar230-million-wazirx-compromise">an independent study of the blockchain records</a> (nonce 1718, <code>operation</code> 1, slot 0, no guard, 1,719 transactions); <a href="https://www.cobo.com/post/wazirx-hack-incident-analysis">Cobo</a>.</li>
-<li>WazirX’s own account: <a href="https://wazirx.com/blog/wazirx-cyber-attack-key-insights-and-learnings/">July 25, 2024</a> (three locations, what the signers saw, 45 percent). It found no evidence that its signers’ machines were compromised. Liminal says that three were.</li>
-<li>Creditors, dispute and reopening: <a href="https://secureline.in/case-studies/wazirx-july-2024-multisig-hack/">Secureline</a>.</li>
+<li>WazirX, sequence of July 18: Liminal’s account, in <a href="https://www.businessworld.in/article/what-happened-at-wazirx-liminal-custody-provides-inside-details-526685">BW Businessworld</a>; <a href="https://paragraph.com/@ayc/a-deep-dive-of-the-dollar230-million-wazirx-compromise">an independent study of the blockchain records</a> (nonce 1718, <code>operation</code> 1, slot 0, 1,719 transactions); <a href="https://www.cobo.com/post/wazirx-hack-incident-analysis">Cobo</a>.</li>
+<li>WazirX’s own account: <a href="https://wazirx.com/blog/wazirx-cyber-attack-key-insights-and-learnings/">July 25, 2024</a> (what the signers saw). It found no evidence that its signers’ machines were compromised. Liminal says that three were. The two companies still disagree, and the table above relies mainly on Liminal’s account.</li>
 <li>Bybit: <a href="https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/">NCC Group</a>; the full sequence and further sources are in <a href="wysiwys.html">Part 1</a>.</li>
-<li>Guards, and Bybit’s version 1.1.1: <a href="https://slowmist.medium.com/the-safe-predicament-can-guard-restructure-the-contract-babel-tower-7db2bb209029">SlowMist</a>; <a href="https://github.com/safe-fndn/safe-smart-account/issues/914">analysis filed with Safe’s published code</a>.</li>
+<li>Bybit’s version 1.1.1, which had no place for a protection (a “guard”): <a href="https://slowmist.medium.com/the-safe-predicament-can-guard-restructure-the-contract-babel-tower-7db2bb209029">SlowMist</a>; <a href="https://github.com/safe-fndn/safe-smart-account/issues/914">analysis filed with Safe’s published code</a>.</li>
 </ul>
 <div class="pager"><a href="wysiwys-2.html">← Part 2: Please Try Again</a><a href="journal.html">All Journal articles →</a></div>
 </article>
@@ -126,7 +78,7 @@ effect      slot 0 = <em>attackers’ rules</em></pre>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+    <p class="small legal site-version">Website version 0.111 · December 28, 2026</p>
   </div>
 </footer>
 <script>

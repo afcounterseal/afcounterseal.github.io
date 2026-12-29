@@ -59,11 +59,11 @@ Limit     20,000,000</pre>
 <tr><td>Message hash<br><span class="small">which request</span></td><td data-l="If the request is honest"><code>6d89b66b…ffda7eac</code></td><td data-l="If it has been replaced"><code>f3382097…939a6e0b</code></td></tr>
 </tbody></table></div>
 <p>The first code is the same, because the wallet is the same. The second is different, but nothing on the screen says so. A developer sees only one of the two columns, and no device says which one it is. To find out, the developer would have to calculate the code again on another computer.</p>
-<p>So when this story says that “signing fails”, it means this: the developer reads the limit on the page, sees two codes on the device, and presses approve. The device signs. Then the web page reports an error.</p>
+<p>So when this story says that “signing fails”, it most likely means this: the developer reads the limit on the page, sees two codes on the device, and presses approve. The device signs the attackers’ request, and the computer keeps the signature. Then an error appears, and the developer suspects a bad connection, not a theft. The attackers needed only one such signature from each of three developers.</p>
 <h3>The afternoon, by the clock</h3>
 <p>The times are UTC, from Radiant’s own report.</p>
 <div class="scene"><div class="h"><span></span><span>What the signer saw</span><span>What was happening</span></div>
-<div><div class="t">15:46</div><p data-l="What the signer saw">The first developer proposes new lending limits as request 230. The page shows the limits. The developer approves on the device, and the page reports an error. The developer tries again. It fails at least three times.</p><p class="b" data-l="What was happening">The page shows “set the limit”. The device is sent “transfer ownership”, also as request 230. If the developer approves, the computer keeps the signature and shows the error.</p></div>
+<div><div class="t">15:46</div><p data-l="What the signer saw">The first developer proposes new lending limits as request 230. The page shows the limits. The developer approves on the device, and the page reports an error. The developer tries again. It fails at least three times.</p><p class="b" data-l="What was happening">The page shows “set the limit”. The device is sent “transfer ownership”, also as request 230. If the developer approves, the computer keeps the signature. What follows on the screen is an error.</p></div>
 <div><div class="t">Minutes later</div><p data-l="What the signer saw">The developer suspects the connection to the blockchain, a common cause, switches to another provider and signs again. It works. A note goes to the others in the team’s chat.</p><p class="b" data-l="What was happening">Radiant’s report explains the pattern: an approval on the device, then an error, then a request to sign again. A failed attempt can still leave a valid signature on the computer.</p></div>
 <div><div class="t">17:04</div><p data-l="What the signer saw">A second developer proposes the reward changes. This developer’s wallet software is misbehaving too. Nobody finds that remarkable.</p><p class="b" data-l="What was happening">The attackers need one signature from each of three people. By 17:09 they have all three, for a request that none of the signers ever saw.</p></div>
 <div><div class="t">17:09:18</div><p data-l="What the signer saw">Nothing. No one at Radiant has pressed anything.</p><p class="b" data-l="What was happening">The attackers send their own request 230. It carries the three signatures. It makes them the owner of Radiant’s lending contracts on Arbitrum.</p></div>
@@ -87,18 +87,72 @@ Limit     20,000,000</pre>
 <pre>device → host   : signature <em>valid</em>
 host            : keeps it
 host   → owner  : <em>“Failed. Try again.”</em></pre>
-<p>That false answer did three jobs. It explained why nothing had appeared. It produced another signature. And it turned the only visible symptom of a theft into a small annoyance.</p>
+<p>Was the error itself false? Radiant’s report describes it as part of the attack. Some of the errors may have been genuine: the page may have received a signature that did not fit the honest request, or the connection may simply have been bad. The developers had no way to know.</p>
+<p>It made no difference. <strong>The error did not steal anything.</strong> By the time it appeared, the signature could already have been taken. The error explained why nothing had happened, and it kept everyone working until three different people had each signed once.</p>
 <p>The attackers needed three people, on three computers, and could not know when each would sign. So they needed somewhere to keep signatures while they waited. The return trip provided it.</p>
+<h2>Nothing on that screen could be believed</h2>
+<p>Look again at what the computers told the developers that afternoon, in plain words.</p>
+<ul>
+<li><strong>“This request sets a limit.”</strong> False. The device had been sent something else.</li>
+<li><strong>“The simulation is fine.”</strong> True, but of a request that was not the one being signed.</li>
+<li><strong>“Signing failed.”</strong> False, or genuine, or an ordinary fault. Nobody can say.</li>
+<li><strong>“This time it worked.”</strong> Perhaps. The same computer said so.</li>
+</ul>
+<p>Not every line was a lie. That is the difficulty: true and false lines came from the same screen and looked the same. In the traditional arrangement, one computer writes the question, carries the answer back and reports the result. If it has been altered, nothing it displays can be believed on its own word.</p>
+<p>Radiant proves the point better than any argument. There is a public report, an investigation by a security firm, and a permanent record on the blockchain. More than two years later, we still cannot say which of those errors were real. The developers had to decide on the spot.</p>
+<p class="pull"><strong>A screen that can lie does not have to lie every time. It is enough that you cannot tell.</strong></p>
+<p>Notice that no part broke. The computer displayed and the device signed, each doing its job. <strong>The combination is what is defective.</strong> The screen you could read could be altered. The screen that was not altered could not be read. And whatever the device signed went back to the computer. For a simple payment a good device can still show enough. For anything more, better parts will not help while the arrangement stays the same.</p>
+<h2>The ping-pong</h2>
+<p>With a hardware wallet, the computer and the device pass the transaction back and forth.</p>
+<pre>computer → device   : sign this
+device   → computer : <em>signature</em>
+computer → owner    : <em>“Failed. Try again.”</em>
+computer → device   : sign this
+device   → computer : <em>signature</em></pre>
+<p>Every pass goes through the computer. Every pass is a place where something can fail, be altered or be kept. That is why “signing failed” is so familiar: the cable, the browser extension, the app on the device and the page all have to agree each time. At Radiant, three developers each played this game alone, against a computer that had been altered.</p>
+<p><strong>We are not making the game safer. We are removing it.</strong></p>
+<pre>computer → service  : a proposal
+                      its part ends here
+service  → device   : what it would do
+owner    → service  : yes, or no
+service  → chain    : signed and sent
+service  → device   : the result</pre>
+<p>The computer proposes once. From then on, a service run by many independent machines works out the meaning, asks the owner on the device in the owner’s hand, signs, sends and reports. No signature returns, so there is nothing to collect. The errors of the exchange are gone, because the exchange is gone. Other failures remain, such as a network outage, but they leave no signature on the computer.</p>
+<p class="pull"><strong>An altered computer can still say “please try again”. It gains nothing by it.</strong></p>
+<h2>Could Radiant have fixed it?</h2>
+<p>After the theft, Radiant listed what it had changed and what it advised others to do. The advice is sensible. Look at what each measure would have done, and at what it leaves in place.</p>
+<div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Measure</th><th scope="col">Would it have helped?</th><th scope="col">What it leaves in place</th></tr></thead><tbody>
+<tr><td>Stop and review when any signer sees an error</td><td data-l="Would it have helped?">Yes, at the first failure</td><td data-l="What it leaves in place">Errors are common with this combination, so the rule wears out. An attack without an error passes</td></tr>
+<tr><td>Check the code on a separate, clean device</td><td data-l="Would it have helped?">Yes. The codes would not have matched</td><td data-l="What it leaves in place">Every signer must do it, every time, on a device that really is clean</td></tr>
+<tr><td>Decode the request on a public website before signing</td><td data-l="Would it have helped?">Only from a clean computer</td><td data-l="What it leaves in place">An altered computer can show the honest request and send another</td></tr>
+<tr><td>Four of seven signers, on new devices</td><td data-l="Would it have helped?">A little</td><td data-l="What it leaves in place">The attackers need one more altered computer</td></tr>
+<tr><td>A 72-hour delay on ownership transfers</td><td data-l="Would it have helped?">Perhaps, if someone noticed in time</td><td data-l="What it leaves in place">It limits the damage after signing. Radiant says that it may not have stopped this attack</td></tr>
+</tbody></table></div>
+<p>The second measure is the strongest. It is a second display that the computer cannot write to. It also asks each signer to keep another clean machine, to calculate the code again, and to compare 64 characters, before every approval, for years. At Bybit, the last signer <a href="https://updraft.cyfrin.io/courses/advanced-web3-wallet-security/signer-advanced/case-study-bybit-hack">said that he had not fully checked</a> the one device already in his hand.</p>
+<p class="pull"><strong>Every fix open to Radiant was a rule for people to follow, or a delay to limit the damage. None of them repaired the arrangement.</strong></p>
+<h2>What would repair it</h2>
+<p>Four things, whoever builds the wallet:</p>
+<ol>
+<li><strong>Something the computer cannot alter</strong> works out what the request does.</li>
+<li><strong>The signer reads that on a separate screen</strong>, in words.</li>
+<li><strong>No usable signature returns to the computer.</strong></li>
+<li><strong>No single developer or company can quietly change the part that works out the meaning.</strong> At Bybit, the signers’ own computers were not the way in. The attackers changed the page at its supplier, with one developer’s access.</li>
+</ol>
+<p>The first two stop a false request. The third leaves nothing to collect. The fourth keeps the first from becoming the next thing to attack. Use these four to judge any wallet, including the one we are designing. There, the service is a set of smart contracts on a blockchain, and a change to their code needs a public vote.</p>
 <h2>The same afternoon, without a return trip</h2>
 <p>Suppose the same file had reached the same computers, and the team had been using the arrangement we are designing. The computer can still lie. Here is what the lie would achieve.</p>
 <div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Step</th><th scope="col">Radiant, 2024</th><th scope="col">Counterseal design</th></tr></thead><tbody>
 <tr><td>The altered computer sends a different request</td><td data-l="Radiant, 2024">The device receives bytes it cannot explain</td><td data-l="Counterseal design">A smart contract works out what the request does. The Authenticator shows the change of ownership or, if the contract is unknown, says that the meaning could not be verified</td></tr>
 <tr><td>The signer approves</td><td data-l="Radiant, 2024">A signature is made and goes back to the computer</td><td data-l="Counterseal design">An approval goes to the smart contract. The computer receives no signature</td></tr>
-<tr><td>The computer says “failed”</td><td data-l="Radiant, 2024">The signer has no other source</td><td data-l="Counterseal design">The result comes from the smart contract and appears on the Authenticator. If the two disagree, the computer is lying</td></tr>
-<tr><td>The signer tries again</td><td data-l="Radiant, 2024">The attackers may gain another signature</td><td data-l="Counterseal design">It is a new request, shown again. There is nothing to collect</td></tr>
+<tr><td>The computer says “failed”</td><td data-l="Radiant, 2024">The signer has no other source</td><td data-l="Counterseal design">The result comes from the smart contract and appears on the Authenticator. If the two disagree, something has been altered, and you stop</td></tr>
+<tr><td>The signer tries again</td><td data-l="Radiant, 2024">The attackers get another chance to take a signature</td><td data-l="Counterseal design">It is a new request, shown again. There is nothing to collect</td></tr>
 <tr><td>Three approvals exist</td><td data-l="Radiant, 2024">The attackers hold them and choose the moment</td><td data-l="Counterseal design">The smart contract holds them and sends the transaction itself</td></tr>
 </tbody></table></div>
-<p>An error should be a statement of fact from the party that did the work, with nothing of value attached to it. At Radiant it was a false statement from an altered computer, and the signature stayed there.</p>
+<p>An error should be a statement of fact from the party that did the work, with nothing of value attached to it. At Radiant it came from an altered computer, and the signature stayed there.</p>
+<h2>A screen you have reason to believe</h2>
+<p>The computer does not write what the Authenticator displays. It can delay the message or block it. It cannot rewrite it.</p>
+<p>No single device deserves complete trust, and that includes ours. So you can add more displays: a second Authenticator, preferably from another maker, a secure messaging app, a text message or an e-mail. Each receives its own copy from the smart contract. To deceive you, an attacker would have to alter every one of them, in the same way, at the same moment. If one of them says something different, you refuse, and nothing is signed.</p>
+<p>Two conditions apply. A copy that arrives on the same computer you started from adds little, so the displays should be separate. And all of them repeat what the smart contract worked out, so its code must be open for anyone to check. <a href="supply-chain.html">How several displays protect you from an altered device →</a></p>
 <p>One limit is important. If three people read “transfer ownership” on their own devices and still approve, the ownership is transferred. No design removes that. This one makes sure they are asked the real question, and that a “no”, or a “yes” given to something else, leaves nothing behind.</p>
 <h2>What became of Radiant</h2>
 <p>The money was not recovered. Within weeks, the value held in the service fell from roughly $75 million to about $5 million. The team worked for another eighteen months. On June 1, 2026, Radiant announced that it was closing down.</p>
@@ -114,13 +168,13 @@ host   → owner  : <em>“Failed. Try again.”</em></pre>
 <hr>
 <h3>Sources</h3>
 <ul style="font-size:15.5px">
-<li>Radiant Capital: <a href="https://medium.com/@RadiantCapital/radiant-post-mortem-fecd6cd38081">report of October 18, 2024</a> (times, failed attempts, devices, checks, use of open permissions) and <a href="https://medium.com/@RadiantCapital/radiant-capital-incident-update-e56d8c23829e">update of December 6, 2024</a> (the message, the file, removal of traces, Mandiant’s attribution).</li>
+<li>Radiant Capital: <a href="https://medium.com/@RadiantCapital/radiant-post-mortem-fecd6cd38081">report of October 18, 2024</a> (times, failed attempts, devices, checks, use of open permissions, changes and advice) and <a href="https://medium.com/@RadiantCapital/radiant-capital-incident-update-e56d8c23829e">update of December 6, 2024</a> (the message, the file, removal of traces, Mandiant’s attribution).</li>
 <li>The request shown in three places: the wallet, the contract, the request number and “transfer ownership” are on record (<a href="https://medium.com/@bazzanigianfranco/how-to-not-blind-signing-safe-multi-sign-transactions-with-our-hardware-wallet-abd0cee9226c">F. Bazzani</a>, and Radiant’s report). The honest request is our example: token, limit, name of the action and receiving contract. For the replaced request we used the new owner’s address that Radiant published for BNB Chain. We calculated the codes with Safe’s published formula, so they show how the two compare. They are not copied from the signers’ devices. Radiant’s report does not say what the Trezor displayed; some Trezor models show the parts of such a request one by one, still in code.</li>
 <li>BNB Chain at 17:11 and the pauses: <a href="https://guardian.security/blog/radiant-capital-hack-explained/">Guardian</a>.</li>
 <li>Size and closure: <a href="https://blockchain.news/news/radiant-capital-closes-after-50m-hack">Blockchain.News</a>, <a href="https://cryptonews.net/news/security/32950976/">crypto.news</a> and <a href="https://www.theblock.co/post/403254/unable-to-recover-from-roughly-50-million-hack-radiant-capital-is-winding-down">The Block</a>, June 2026.</li>
-<li>Radiant’s report gives the general method and these times. It does not say which failed attempt produced which signature, so we do not say it either. It does not show the device screens or the new limits. The right-hand column follows the report’s description of the method.</li>
+<li>Radiant’s report gives the general method and these times. It does not say which failed attempt produced which signature, so we do not say it either. It describes an error followed by a new request to sign as the method of the attack, but does not confirm the cause of each error. That some errors may have been genuine rejections is our own reasoning. It does not show the device screens or the new limits. The right-hand column follows the report’s description of the method.</li>
 </ul>
-<div class="pager"><a href="wysiwys.html">← Part 1: What You See Is Not What You Sign</a><a href="wysiwys-3.html">Part 3: The Same Theft, Seven Months Later →</a></div>
+<div class="pager"><a href="wysiwys.html">← Part 1: What You See Is Not What You Sign</a><a href="wysiwys-3.html">Part 3: Three Failed Transfers →</a></div>
 </article>
 </main>
 <footer>
@@ -132,7 +186,7 @@ host   → owner  : <em>“Failed. Try again.”</em></pre>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.100 · December 27, 2026</p>
+    <p class="small legal site-version">Website version 0.111 · December 28, 2026</p>
   </div>
 </footer>
 <script>
