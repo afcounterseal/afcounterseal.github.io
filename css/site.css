@@ -290,3 +290,4 @@ footer .legal{border-top-color:#283037}
 .b2fig figcaption{text-align:center;max-width:none;font-size:15px}
 .b2fig+.decode{margin-top:18px}
 @media (max-width:860px){.b2fig{margin-top:20px;padding:14px 12px 12px}}
+@media(min-width:861px){nav.grouped .drop{max-height:calc(100vh - 70px);overflow-y:auto}}
