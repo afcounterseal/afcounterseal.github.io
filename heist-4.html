@@ -20,7 +20,7 @@
 <script src="js/menu.js"></script>
 <main id="top">
 <div class="arthead"><div class="wrap">
-<div class="series">Anatomy of the Largest Heists in History · Part 4 of 4</div>
+<div class="series">Anatomy of the Largest Heists in History · Part 4 of 4 · Updated 29 December 2026</div>
 <h1>Fifty Signatures</h1>
 <p class="stand">Parts 1 to 3 reconstructed the February 2025 Bybit theft: $1.5
 billion taken from a room full of careful people, and almost none of it
@@ -32,7 +32,7 @@ and beside a smaller theft at Bitget five weeks earlier, and asks what
 they have in common, since that is what any defense has to address.</p>
 </div></div>
 <article class="article">
-<div class="brief"><b>IN BRIEF</b><ul><li>In October 2026 the same attacker took $6.3 billion from Binance’s automated hot wallets.</li><li>No one was deceived: Binance’s own signing system signed fifty authorizations that handed over a wallet.</li><li>Bybit and Binance failed in the same two ways, and a smaller theft at Bitget five weeks earlier shows the first is enough by itself. An architecture can be built without them.</li></ul></div>
+<div class="brief"><b>IN BRIEF</b><ul><li>In October 2026 the same attacker took $6.3 billion from Binance’s automated hot wallets.</li><li>No person was asked to approve: Binance’s own signing system signed fifty authorizations that handed over a wallet.</li><li>Bybit and Binance failed in the same two ways, and a smaller theft at Bitget five weeks earlier shows the first is enough by itself. An architecture can be built without them.</li></ul></div>
 <h2 id="a-room-with-no-people-in-it">A room with no people in it</h2>
 <p>Bybit’s room was full of people. Part 1 described them: senior staff
 at a scheduled ceremony, each with a hardware signing device, each
@@ -160,7 +160,7 @@ values, and deliver them all at once. Whatever the counter showed at
 20:20:59, one of the fifty would match. Exactly one did. Figure 4.1
 shows the sequence.</p>
 <figure>
-<img src="img/fig-4-1.jpg" alt="fifty EIP-7702 authorizations, signed in advance by Binance 14 for fifty consecutive counter values, delivered in one transaction by the attacker; one matched the wallet&#x27;s counter and installed the sweeper, which stayed in place for nearly four hours.">
+<img src="img/fig-4-1.jpg" alt="fifty EIP-7702 authorizations, signed by Binance 14 for fifty consecutive counter values, delivered in one transaction by the attacker; one matched the wallet&#x27;s counter and installed the sweeper, which stayed in place for nearly four hours.">
 <figcaption>
 Figure 4.1. Fifty signatures, one match. (1) Binance’s signing system
 produced fifty authorizations, one for each counter value from n to
@@ -171,7 +171,7 @@ match and accepted the one that did. (3) From then on, Binance 14 ran
 the attacker’s code until Binance replaced it 3 hours 49 minutes later.
 Counter values are shown symbolically. The actual fifty ran from
 18,914,775 to 18,914,824, and on-chain analyses report that the one for
-18,914,809 matched.
+18,914,809 matched. When the fifty were signed is not known.
 </figcaption>
 </figure>
 <p>Now the important part. <strong>Every one of the fifty had to be
@@ -194,15 +194,27 @@ trip is a point at which a compromised requester can shape what is
 signed, or keep what comes back. An EIP-7702 delegation adds trips of
 its own, because the authorization is signed first and carried to the
 network later, inside a separate transaction that anyone may send.</p>
-<p>That round trip is what made a stock of fifty signed authorizations
-possible. Analysts describe signatures obtained ahead of time and then
-used in a single burst: requested through the compromised side, signed
-by Binance’s system, returned to the compromised side, and held there
-until the wallet’s counter would match. Binance’s report has since said
-where the requests came from: a script in the container the attacker had
-deployed inside Binance’s systems. Whatever else remains to be
-explained, the signatures could be collected only because they came
-back.</p>
+<p>That round trip is what let the attacker collect fifty signed
+authorizations. The transaction that carried them was sent from the
+attacker’s own address, so the signatures had left Binance’s signing
+system and reached the attacker. Binance’s report says where the
+requests came from: a script in the container the attacker had deployed
+inside Binance’s systems.</p>
+<p><strong>When they were signed is not known.</strong> Some analysts
+describe signatures obtained ahead of time and held. The security firm
+Halborn reads the record as fifty signatures obtained within minutes.
+The one that matched was the thirty-fifth of the fifty. If the first was
+made for the counter’s value at that moment, the wallet had sent
+thirty-four more transactions by the time they were used. For a wallet
+this busy that suggests a short wait, but it proves nothing. Binance has
+not said.</p>
+<p><strong>Closing the return trip would not, by itself, have stopped
+this theft.</strong> Roughly $2.7 billion left in ordinary transfers that
+needed no collected signatures. And if Binance’s signing system had sent
+every transaction to the network itself, the attacker could still have
+asked it to send the money to the attacker. The return trip made the
+takeover of Binance 14 easier. The deeper failure was that the signer
+accepted the request at all.</p>
 <h2 id="the-convenient-suspects-again">The convenient suspects,
 again</h2>
 <p>Part 1 warned that the first explanation of a theft like this is
@@ -224,7 +236,11 @@ developers use to install software. Binance’s security staff caught that
 intrusion. They replaced the computer and changed the credentials, but
 the attackers had already learned who worked on the wallet systems and
 in what roles. In September people posing as a hiring company approached
-a second wallet engineer, Engineer B, on a job site. In the second
+a second engineer, Engineer B, on a job site. The report did not name the
+company. In December Bloomberg did, and Binance confirmed it: <strong>CITA
+Lab</strong>, a supposed Singapore blockchain startup with a website, job
+advertisements and social media accounts. It had appeared online in late
+July and was gone by the end of October. In the second
 interview a supposed chief executive asked the engineer to download a
 coding assignment. It ran on the engineer’s work computer and replaced
 part of an ordinary development tool with a malicious version, which
@@ -233,10 +249,25 @@ Part 2 described at Safe, step for step: a recruiter’s approach, a
 coding exercise, and a developer persuaded to run something that looks
 like work. On 20 October the attackers used Engineer B’s computer and
 one of Binance’s own internal AI tools to take over two more computers:
-Engineer A’s, and that of a software engineer, Engineer C. On Engineer
-A’s computer they found a token that allowed whoever held it to deploy
-containers. Nine days later they used it.</p>
-<p>The report opens with the sentence “This should not have happened,”
+Engineer A’s, and that of a software engineer, Engineer C.</p>
+<p>The report did not say how a tool could do that. Bloomberg has since
+reported it. The tool was a coding assistant that Binance had built for
+its own engineers, and the attackers used it to send <strong>targeted
+updates</strong> to the two colleagues, both on the wallet team. Both
+installed them, and the attackers obtained their credentials. An update
+that arrives through the company’s own tool gives an employee little
+reason to doubt it. On Engineer A’s computer, the one issued to replace
+the machine infected in June, they found a token that allowed whoever
+held it to deploy containers. Nine days later they used it.</p>
+<p>On 17 December the FBI warned the public about CITA Lab by name,
+calling it a front run by TraderTraitor to reach engineers at
+cryptocurrency companies through false interviews and “code review
+tests.” The notice does not mention Binance. The link between the two
+rests on Binance’s confirmation to Bloomberg. Bloomberg also reported,
+citing people familiar with the matter, that about two weeks before the
+theft the FBI had given Binance the names of seven people it believed
+had been approached. Engineer B was not among them.</p>
+<p>Binance’s report opens with the sentence “This should not have happened,”
 and it is unusually open about the route in. It says much less about the
 question that matters more. On what has been published so far, it does
 not explain why the signing service accepted requests from a container
@@ -352,6 +383,22 @@ failures of design, not mistakes by people. Binance confirms that
 diagnosis with a cleaner experiment than Bybit could provide. No human
 misread anything. No screen was forged. The design failed with no person
 in it to blame.</p>
+<p>The two thefts also began alike. In each, a deceived engineer’s
+computer gave the attacker a way to alter something other people trusted:
+at Bybit, the wallet supplier’s web page; at Binance, an update to the
+company’s own coding tool. They parted at the last step, the approval.</p>
+<div class="pull">
+Bybit had a human gate, but it was blind. Binance had none for these
+transfers, and the rules meant to replace it were bypassed.
+</div>
+<p>At Bybit each signer held a separate device that could have refused,
+but the device could not show what it was being asked to approve. At
+Binance no person was asked. That was a deliberate choice, and for
+thousands of small withdrawals a day it is a reasonable one. It is much
+harder to defend for an instruction that gives away the whole wallet, or
+for a single movement of more than a billion dollars. Those are rare
+enough for a person to confirm on a separate device that shows what the
+instruction does.</p>
 <h2 id="a-third-room-five-weeks-earlier">A third room, five weeks
 earlier</h2>
 <p>A third theft belongs in this comparison. It was smaller and drew
@@ -508,8 +555,9 @@ it, so it shows a string of data instead of what the transaction does
 (“blind signing”). On the way, a compromised web library or a look-alike
 address substituted into the user’s history can change what is signed.
 (2) The signature goes back to the host, which assembles the final
-transaction and can hold it back, delay it, or keep it for later use, as
-the Binance attacker did with fifty authorizations signed in advance.
+transaction and can hold it back, delay it, or keep it for later use. (The
+Binance attacker collected fifty signed authorizations and delivered
+them together.)
 (3) The host broadcasts it through a network node, which sees the user’s
 network address. Until the transaction is included in a block, other
 parties can see it and place their own transactions ahead of it for
@@ -770,7 +818,7 @@ the one Part 2 set out: put the decision where no single party can
 rewrite it, and make the instructions that hand over the vault
 structurally different from the ones that pay a bill.</p>
 <p>Binance calls its report of 3 November an initial one. It leaves open
-how an internal AI tool was used to take over two computers, why a token
+what the additional points of breach were, why a token
 able to deploy containers was kept on an engineer’s laptop, and why the
 signing service signed what it was given. The details here may change as
 those questions are answered. The structure is unlikely to.</p>
@@ -780,19 +828,23 @@ the February 2025 Bybit theft: “The Locked Room,” “The Trail Out the
 Door,” and “No Backstop.” This series is published by a team building
 the signing architecture described in this part; the architecture is in
 development and is not in service. The reconstruction stands on the
-public record as of 13 November 2026: Binance’s statements, including
-its initial incident report of 3 November 2026 as described in published
-accounts of it, and those of its co-CEO Richard Teng; on-chain analyses
-by TRM Labs, Chainalysis, Hypernative, Hacken, Blockaid, Elliptic, Range
-and others; the FBI’s attribution of 31 October 2026 and the United
-States Department of Justice’s announcement of 12 November 2026; for
+public record as of 29 December 2026: Binance’s statements, including
+its initial incident report of 3 November 2026, and those of its co-CEO Richard Teng; on-chain and technical analyses
+by TRM Labs, Chainalysis, Hypernative, Hacken, Halborn, Blockaid,
+Elliptic, Range and others; the FBI’s attribution of 31 October 2026 and its public
+notice on CITA Lab of 17 December 2026 (PSA261217); the United States
+Department of Justice’s announcement of 12 November 2026; for
 Bitget, the exchange’s own notices and the published findings of
-Mandiant and SlowMist; and reporting by Reuters, CNBC, the Associated
+Mandiant and SlowMist; and reporting by Bloomberg (18 December 2026), Reuters, CNBC, the Associated
 Press, Decrypt, The Hacker News and others. Binance has said it will
 publish a fuller report when its investigation is complete, and all
 figures and times should be re-verified against it and against primary
 sources before publication. Nothing here is legal or financial
 advice.</em></p>
+<p class="small"><em>Updated 29 December 2026: added CITA Lab, the updates
+sent through Binance’s coding tool, the FBI’s notice of 17 December and
+the comparison of the two approval steps. Earlier versions said the fifty
+authorizations were signed in advance; that is not established.</em></p>
 
 <div class="pager"><a href="heist-3.html">← Part 3: No Backstop</a><a href="wallet.html#how">How Counterseal works →</a></div>
 </article>
@@ -806,7 +858,7 @@ advice.</em></p>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.112 · December 29, 2026</p>
+    <p class="small legal site-version">Website version 0.115 · December 29, 2026</p>
   </div>
 </footer>
 <script>
