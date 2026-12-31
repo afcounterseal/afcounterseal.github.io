@@ -44,7 +44,7 @@
     <b>THE SHORT VERSION</b>
     <ul>
       <li>At Bybit, the same computer both <em>showed</em> the transaction and <em>fed</em> the signing device. A changed web page could make the two disagree, and no one saw the real one.</li>
-      <li>Under Counterseal the phone or computer only <em>proposes</em>. The wallet, which runs on a blockchain, works out what the transaction really does from the transaction itself, and the owner confirms that on the Authenticator — a device the host cannot reach.</li>
+      <li>Under Counterseal the phone or computer only <em>proposes</em>. The wallet, a canister smart contract on the Internet Computer, works out what the transaction really does from the transaction itself, and the owner confirms that on the Authenticator — a device the host cannot reach.</li>
       <li>A changed screen can still lie. It cannot pay, because nothing is signed until the owner confirms the real transaction, and the signed transaction never returns to the host.</li>
     </ul>
   </div>
@@ -60,7 +60,7 @@
   <p>In both columns, assume the attacker has fully taken over the host. In the real case this was done by changing one file of the wallet's web page, stored with a cloud provider, so that it acted only for Bybit's own accounts. The question is what that takeover can reach.</p>
   <div class="sq">
     <div class="sqcol them"><span class="sqlab">As it happened</span><p>The changed page keeps the real transfer on the screen and quietly swaps the transaction sent to the signing device. The lie reaches everything the signer relies on.</p></div>
-    <div class="sqcol us"><span class="sqlab">Under Counterseal</span><p>The host can still lie on its own screen. But it does not decide what the transaction means. The wallet on the blockchain reads the real effect from the transaction itself, no matter what the host claims.</p></div>
+    <div class="sqcol us"><span class="sqlab">Under Counterseal</span><p>The host can still lie on its own screen. But it does not decide what the transaction means. The wallet on the Internet Computer reads the real effect from the transaction itself, no matter what the host claims.</p></div>
   </div>
 
   <h2>3 · What you see, and what you sign</h2>
@@ -127,7 +127,7 @@
   </div>
 
   <h2>The lesson</h2>
-  <p>Every ending on the left followed from one arrangement: the power to decide what gets signed sat on, or was fed by, a computer the attacker controlled. Checking harder on that same computer narrows one route and leaves the opening. Counterseal moves the power off it — the host proposes, the wallet on the blockchain decides what the transaction is and signs only after the owner confirms it on the Authenticator, and the signed transaction never comes back to the host.</p>
+  <p>Every ending on the left followed from one arrangement: the power to decide what gets signed sat on, or was fed by, a computer the attacker controlled. Checking harder on that same computer narrows one route and leaves the opening. Counterseal moves the power off it — the host proposes, the wallet on the Internet Computer decides what the transaction is and signs only after the owner confirms it on the Authenticator, and the signed transaction never comes back to the host.</p>
 
   <div class="brief">
     <b>SOURCES</b>
@@ -156,7 +156,7 @@
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Bitget, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.116 · December 29, 2026</p>
+    <p class="small legal site-version">Website version 0.119 · December 30, 2026</p>
   </div>
 </footer>
 

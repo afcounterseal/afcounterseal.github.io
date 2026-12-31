@@ -71,7 +71,7 @@
     <div class="body">
       <h2>Not hidden on a public blockchain. Never there.</h2>
       <p class="lead">Railgun proved that people want private payments. But it lives inside public blockchains, and it pays for that at every step: a heavy proof for each payment, a scan to find your own money, outside parties to send it, and a separate deployment on every chain. After five years it reaches four chains. Bitcoin is not one of them.</p>
-      <p class="lead">Counterseal starts from a different place. A payment between two Counterseal accounts is an entry in one private ledger, and that ledger runs on a second blockchain, the Internet Computer.</p>
+      <p class="lead">Counterseal starts from a different place. A payment between two Counterseal accounts is an entry in one private ledger, and that ledger runs on a blockchain of its own, the Internet Computer.</p>
       <figure>
         <svg viewBox="0 0 1000 300" role="img" aria-label="Left: on a public chain, a payment from Alice to Bob of 250 USDC is written in a block that everyone can read. Right: in the Counterseal Private Ledger, the same payment stays inside; the public sees only a deposit going in and a withdrawal coming out." style="background:#fff">
           <g font-family="IBM Plex Sans, sans-serif">
@@ -100,13 +100,13 @@
 <section id="squared">
   <div class="wrap"><div class="body">
     <h2>This is what Blockchain² is for.</h2>
-    <p class="lead">A public blockchain is built to publish. Asking it to keep a secret means fighting its design, once on every chain. Counterseal leaves each blockchain to do what it does well, which is to hold and settle assets, and puts privacy on a second blockchain above them all.</p>
+    <p class="lead">A public blockchain is built to publish. Asking it to keep a secret means fighting its design, once on every chain. Counterseal leaves each blockchain to do what it does well, which is to hold and settle assets, and puts privacy on a blockchain of its own, above them all.</p>
     <div class="sq">
       <div class="sqcol them"><span class="sqlab">Privacy added to each chain</span>
         <div class="silos"><div><i>privacy contracts</i><b>Ethereum</b></div><div><i>privacy contracts</i><b>BNB Chain</b></div><div><i>privacy contracts</i><b>Polygon</b></div><div><i>privacy contracts</i><b>Arbitrum</b></div></div>
         <p>Railgun: one deployment for each chain, and only on chains that can run its contracts.</p></div>
       <div class="sqcol us"><span class="sqlab">Blockchain²: privacy above every chain</span>
-        <div class="oneledger"><b>Counterseal Private Ledger</b><i>one smart contract, on a second blockchain</i></div>
+        <div class="oneledger"><b>Counterseal Private Ledger</b><i>one canister smart contract, on a blockchain of its own</i></div>
         <div class="arrows" aria-hidden="true">↓ ↑</div>
         <ul class="chips"><li class="big">Bitcoin</li><li class="big">Ethereum</li><li class="big">Solana</li><li>USDC</li><li>USDT</li><li>Base</li><li>BNB Chain</li><li>Arbitrum</li><li>Polygon</li><li>Avalanche</li><li>XRP</li><li>Tron</li><li>Cardano</li><li>Dogecoin</li><li>Litecoin</li><li>and more</li></ul>
         <p>A chain needs no privacy contract to take part. It only has to hold the asset and accept a signature.</p></div>
@@ -143,7 +143,7 @@
       <div><b>Sending your payment</b><span>Broadcasters are independent parties reached over a separate messaging network. Anyone may run one, and each sets its own fee. On Ethereum, <a href="https://ethbeat.org/privacy/projects/railgun" rel="noopener">they require the screening proof</a> before they will send.</span></div>
       <div><b>Screening your deposit</b><span>Anyone may run a screening node or publish a list. In practice <a href="https://ethbeat.org/privacy/projects/railgun" rel="noopener">the default list relies on one company’s sanctions service</a>, and a list provider can refuse a deposit. The same review found that several wallets query a screening node in a way that lets it link a user’s records to each other and to an internet address.</span></div>
     </div>
-    <div class="callout" style="border-left-color:var(--seal)"><p><strong>Open to anyone is not the same as nobody to depend on.</strong> Each service is one more party that can refuse, fail or watch, and the work is repeated for each chain. Counterseal does these jobs inside one smart contract, once, for every chain. It uses outside information only at the edge: public chains are read to confirm deposits and withdrawals, and public lists are used to screen what enters.</p></div>
+    <div class="callout" style="border-left-color:var(--seal)"><p><strong>Open to anyone is not the same as nobody to depend on.</strong> Each service is one more party that can refuse, fail or watch, and the work is repeated for each chain. Counterseal does these jobs inside one canister smart contract, once, for every chain. It uses outside information only at the edge: public chains are read to confirm deposits and withdrawals, and public lists are used to screen what enters.</p></div>
   </div></div>
 </section>
 <section id="sealed" class="lilac">
@@ -194,7 +194,7 @@
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.116 · December 29, 2026</p>
+    <p class="small legal site-version">Website version 0.119 · December 30, 2026</p>
   </div>
 </footer>
 

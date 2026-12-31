@@ -111,13 +111,14 @@ computer → device   : sign this
 device   → computer : <em>signature</em></pre>
 <p>Every pass goes through the computer. Every pass is a place where something can fail, be altered or be kept. That is why “signing failed” is so familiar: the cable, the browser extension, the app on the device and the page all have to agree each time. At Radiant, three developers each played this game alone, against a computer that had been altered.</p>
 <p><strong>We are not making the game safer. We are removing it.</strong></p>
-<pre>computer → service  : a proposal
+<pre>computer → canister : a proposal
                       its part ends here
-service  → device   : what it would do
-owner    → service  : yes, or no
-service  → chain    : signed and sent
-service  → device   : the result</pre>
-<p>The computer proposes once. From then on, a service run by many independent machines works out the meaning, asks the owner on the device in the owner’s hand, signs, sends and reports. No signature returns, so there is nothing to collect. The errors of the exchange are gone, because the exchange is gone. Other failures remain, such as a network outage, but they leave no signature on the computer.</p>
+canister → device   : what it would do
+owner    → canister : yes, or no
+canister → chain    : signed and sent
+chain    → canister : the result
+canister → device   : the result</pre>
+<p>The computer proposes once. From then on, the work is done by a canister smart contract. It is not a contract on Arbitrum, like Radiant’s. It runs on a different blockchain, the Internet Computer, on many independent machines. It works out the meaning, asks the owner on the device in the owner’s hand, signs, sends and reports. No signature returns, so there is nothing to collect. The errors of the exchange are gone, because the exchange is gone. Other failures remain, such as a network outage, but they leave no signature on the computer.</p>
 <p class="pull"><strong>An altered computer can still say “please try again”. It gains nothing by it.</strong></p>
 <h2>Could Radiant have fixed it?</h2>
 <p>After the theft, Radiant listed what it had changed and what it advised others to do. The advice is sensible. Look at what each measure would have done, and at what it leaves in place.</p>
@@ -138,21 +139,21 @@ service  → device   : the result</pre>
 <li><strong>No usable signature returns to the computer.</strong></li>
 <li><strong>No single developer or company can quietly change the part that works out the meaning.</strong> At Bybit, the signers’ own computers were not the way in. The attackers changed the page at its supplier, with one developer’s access.</li>
 </ol>
-<p>The first two stop a false request. The third leaves nothing to collect. The fourth keeps the first from becoming the next thing to attack. Use these four to judge any wallet, including the one we are designing. There, the service is a set of smart contracts on a blockchain, and a change to their code needs a public vote.</p>
+<p>The first two stop a false request. The third leaves nothing to collect. The fourth keeps the first from becoming the next thing to attack. Use these four to judge any wallet, including the one we are designing. There, the work is done by canister smart contracts on the Internet Computer, and a change to their code needs a public vote.</p>
 <h2>The same afternoon, without a return trip</h2>
 <p>Suppose the same file had reached the same computers, and the team had been using the arrangement we are designing. The computer can still lie. Here is what the lie would achieve.</p>
 <div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Step</th><th scope="col">Radiant, 2024</th><th scope="col">Counterseal design</th></tr></thead><tbody>
-<tr><td>The altered computer sends a different request</td><td data-l="Radiant, 2024">The device receives bytes it cannot explain</td><td data-l="Counterseal design">A smart contract works out what the request does. The Authenticator shows the change of ownership or, if the contract is unknown, says that the meaning could not be verified</td></tr>
-<tr><td>The signer approves</td><td data-l="Radiant, 2024">A signature is made and goes back to the computer</td><td data-l="Counterseal design">An approval goes to the smart contract. The computer receives no signature</td></tr>
-<tr><td>The computer says “failed”</td><td data-l="Radiant, 2024">The signer has no other source</td><td data-l="Counterseal design">The result comes from the smart contract and appears on the Authenticator. If the two disagree, something has been altered, and you stop</td></tr>
+<tr><td>The altered computer sends a different request</td><td data-l="Radiant, 2024">The device receives bytes it cannot explain</td><td data-l="Counterseal design">A canister on the Internet Computer works out what the request does. The Authenticator shows the change of ownership or, if the contract being called is unknown, says that the meaning could not be verified</td></tr>
+<tr><td>The signer approves</td><td data-l="Radiant, 2024">A signature is made and goes back to the computer</td><td data-l="Counterseal design">An approval goes to the canister. The computer receives no signature</td></tr>
+<tr><td>The computer says “failed”</td><td data-l="Radiant, 2024">The signer has no other source</td><td data-l="Counterseal design">The canister reads the result from the blockchain, and it appears on the Authenticator. If the two disagree, something has been altered, and you stop</td></tr>
 <tr><td>The signer tries again</td><td data-l="Radiant, 2024">The attackers get another chance to take a signature</td><td data-l="Counterseal design">It is a new request, shown again. There is nothing to collect</td></tr>
-<tr><td>Three approvals exist</td><td data-l="Radiant, 2024">The attackers hold them and choose the moment</td><td data-l="Counterseal design">The smart contract holds them and sends the transaction itself</td></tr>
+<tr><td>Three approvals exist</td><td data-l="Radiant, 2024">The attackers hold them and choose the moment</td><td data-l="Counterseal design">The canister holds them and sends the transaction itself</td></tr>
 </tbody></table></div>
 <p>An error should be a statement of fact from the party that did the work, with nothing of value attached to it. At Radiant it came from an altered computer, and the signature stayed there.</p>
 <h2>A screen you have reason to believe</h2>
 <p>The computer does not write what the Authenticator displays. It can delay the message or block it. It cannot rewrite it.</p>
-<p>No single device deserves complete trust, and that includes ours. So you can add more displays: a second Authenticator, preferably from another maker, a secure messaging app, a text message or an e-mail. Each receives its own copy from the smart contract. To deceive you, an attacker would have to alter every one of them, in the same way, at the same moment. If one of them says something different, you refuse, and nothing is signed.</p>
-<p>Two conditions apply. A copy that arrives on the same computer you started from adds little, so the displays should be separate. And all of them repeat what the smart contract worked out, so its code must be open for anyone to check. <a href="supply-chain.html">How several displays protect you from an altered device →</a></p>
+<p>No single device deserves complete trust, and that includes ours. So you can add more displays: a second Authenticator, preferably from another maker, a secure messaging app, a text message or an e-mail. Each receives its own copy from the canister. To deceive you, an attacker would have to alter every one of them, in the same way, at the same moment. If one of them says something different, you refuse, and nothing is signed.</p>
+<p>Two conditions apply. A copy that arrives on the same computer you started from adds little, so the displays should be separate. And all of them repeat what the canister worked out, so its code must be open for anyone to check. <a href="supply-chain.html">How several displays protect you from an altered device →</a></p>
 <p>One limit is important. If three people read “transfer ownership” on their own devices and still approve, the ownership is transferred. No design removes that. This one makes sure they are asked the real question, and that a “no”, or a “yes” given to something else, leaves nothing behind.</p>
 <h2>What became of Radiant</h2>
 <p>The money was not recovered. Within weeks, the value held in the service fell from roughly $75 million to about $5 million. The team worked for another eighteen months. On June 1, 2026, Radiant announced that it was closing down.</p>
@@ -186,7 +187,7 @@ service  → device   : the result</pre>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.116 · December 29, 2026</p>
+    <p class="small legal site-version">Website version 0.119 · December 30, 2026</p>
   </div>
 </footer>
 <script>

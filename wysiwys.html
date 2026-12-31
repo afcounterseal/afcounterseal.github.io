@@ -307,19 +307,20 @@ operation  <em>1</em></pre>
 <h2>What we changed</h2>
 <p>The round trip cannot be repaired from the device. A better screen improves the first arrow. Nothing on the device improves the second, because by then the device has finished. So Counterseal removes the round trip, and with it the host’s second chance.</p>
 <div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Step</th><th scope="col">Software and hardware wallet</th><th scope="col">Counterseal design</th></tr></thead><tbody>
-<tr><td>Who works out what the transaction does?</td><td data-l="Software and hardware wallet">The device, from what the host sends it</td><td class="us" data-l="Counterseal">A smart contract on a blockchain, from the transaction itself</td></tr>
-<tr><td>Where does the owner check it?</td><td data-l="Software and hardware wallet">On a device that depends on the host for its explanation</td><td class="us" data-l="Counterseal">On the Authenticator, which shows the smart contract’s result</td></tr>
-<tr><td>When is it signed?</td><td data-l="Software and hardware wallet">Before it goes back to the host</td><td class="us" data-l="Counterseal">Last, by the smart contract, after the owner approves</td></tr>
-<tr><td>Who holds the signed transaction?</td><td data-l="Software and hardware wallet">The host</td><td class="us" data-l="Counterseal">Not the host. The smart contract sends it out</td></tr>
+<tr><td>Who works out what the transaction does?</td><td data-l="Software and hardware wallet">The device, from what the host sends it</td><td class="us" data-l="Counterseal">A canister smart contract on the Internet Computer, from the transaction itself</td></tr>
+<tr><td>Where does the owner check it?</td><td data-l="Software and hardware wallet">On a device that depends on the host for its explanation</td><td class="us" data-l="Counterseal">On the Authenticator, which shows the canister’s result</td></tr>
+<tr><td>When is it signed?</td><td data-l="Software and hardware wallet">Before it goes back to the host</td><td class="us" data-l="Counterseal">Last, by the canister, after the owner approves</td></tr>
+<tr><td>Who holds the signed transaction?</td><td data-l="Software and hardware wallet">The host</td><td class="us" data-l="Counterseal">Not the host. The canister sends it out</td></tr>
 </tbody></table></div>
-<p>After the owner approves, the smart contract signs the transaction and sends it out. No step passes through the host. When the signed transaction first appears outside, it is already on its way to the network, and not one byte of it can be changed. The host never had a copy to hold back.</p>
+<p>A canister smart contract is not one of the Ethereum contracts described above. It runs on a different blockchain, the Internet Computer. It moves no Ether by itself. It decides what may be signed for Ethereum, and signs it.</p>
+<p>After the owner approves, the canister signs the transaction and sends it out. No step passes through the host. When the signed transaction first appears outside, it is already on its way to the network, and not one byte of it can be changed. The host never had a copy to hold back.</p>
 <p>The host makes a proposal, and its part ends there. It has nothing to keep until the count reaches 60, and no signatures to collect. At Bybit, the altered page could still have shown a routine transfer. The Authenticator would have shown an instruction to run code from an unfamiliar address, before any signature existed. The <a href="bybit-side-by-side.html">side-by-side account</a> follows that transfer step by step.</p>
 
-<h3>And who can change the smart contract?</h3>
-<p>This is the right objection. Moving the work to a smart contract moves the trust there too. So look at how the theft began. According to Safe, attackers took over one developer’s laptop. They used a session that had already passed multi-factor authentication, and with it reached the cloud account that served the web page. One laptop was enough.</p>
+<h3>And who can change the canister?</h3>
+<p>This is the right objection. Moving the work to a canister moves the trust there too. So look at how the theft began. According to Safe, attackers took over one developer’s laptop. They used a session that had already passed multi-factor authentication, and with it reached the cloud account that served the web page. One laptop was enough.</p>
 <p>A blockchain does not prevent that by itself. If one developer can replace a contract’s code, one stolen credential is enough there too. What matters is who is allowed to make a change, and how. In the Counterseal design, before any customer’s funds are admitted, that power passes to a public vote:</p>
 <div class="tablewrap"><table class="vs stack"><thead><tr><th scope="col">Question</th><th scope="col">Safe’s web page, 2025</th><th scope="col">Counterseal design</th></tr></thead><tbody>
-<tr><td>Who could change what signers see?</td><td data-l="Safe’s web page, 2025">Anyone holding a valid cloud session</td><td class="us" data-l="Counterseal design">Only an adopted public proposal can change the smart contract that reads, signs and sends</td></tr>
+<tr><td>Who could change what signers see?</td><td data-l="Safe’s web page, 2025">Anyone holding a valid cloud session</td><td class="us" data-l="Counterseal design">Only an adopted public proposal can change the canister that reads, signs and sends</td></tr>
 <tr><td>What notice was there?</td><td data-l="Safe’s web page, 2025">None</td><td class="us" data-l="Counterseal design">A public voting period, then time for owners to withdraw</td></tr>
 <tr><td>What does one hacked laptop achieve?</td><td data-l="Safe’s web page, 2025">Everything</td><td class="us" data-l="Counterseal design">It can propose. It cannot install</td></tr>
 </tbody></table></div>
@@ -331,7 +332,7 @@ operation  <em>1</em></pre>
 <p>“What you see is what you sign” cannot help where nobody sees. The check has to be made before the payments, and enforced where the agent cannot reach:</p>
 <ul>
 <li><strong>The owner approves a rule once,</strong> on the Authenticator: for example, pay this supplier up to 100 USDC each time, and no more than 300 USDC a day.</li>
-<li><strong>The agent supplies only what the rule leaves open,</strong> such as the amount. The smart contract checks it, builds the payment itself, signs it and sends it.</li>
+<li><strong>The agent supplies only what the rule leaves open,</strong> such as the amount. The canister checks it, builds the payment itself, signs it and sends it.</li>
 <li><strong>Anything outside the rule is not paid.</strong> It goes to the owner’s Authenticator for a decision.</li>
 </ul>
 <p>The agent never holds a key, a signature, or the power to change the rule. An agent that has been deceived can waste what the rule allows, and no more. The <a href="wallet.html#agents">agent accounts section</a> describes this in full.</p>
@@ -383,7 +384,7 @@ operation  <em>1</em></pre>
 <li><strong>Whether the host is honest.</strong> The host could supply cryptographic proof of the count at a stated block. The device would still not know whether that block is recent.</li>
 </ul>
 <p>So a device can warn, but it cannot verify. And a transaction with exactly the right number can still be held back by the host.</p>
-<p>A smart contract that is the only signer for an account is in a different position. It keeps the complete record, it can read the chain, and it sends the transaction itself. It can refuse a number that is out of sequence, instead of warning about it.</p>
+<p>A canister smart contract that is the only signer for an Ethereum account is in a different position. It keeps the complete record, it can read Ethereum, and it sends the transaction itself. It can refuse a number that is out of sequence, instead of warning about it.</p>
 <hr>
 <h3>Sources</h3>
 <ul style="font-size:15.5px">
@@ -407,7 +408,7 @@ operation  <em>1</em></pre>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.116 · December 29, 2026</p>
+    <p class="small legal site-version">Website version 0.119 · December 30, 2026</p>
   </div>
 </footer>
 <script>

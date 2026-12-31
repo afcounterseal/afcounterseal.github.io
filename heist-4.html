@@ -621,10 +621,10 @@ software are matters for governance, and why the account’s policy limits
 what any one confirmation can do.</p>
 <p>Figure 4.4 shows the same payment under Counterseal.</p>
 <figure>
-<img src="img/fig-4-4.jpg" alt="a payment under Counterseal. The phone sends an untrusted proposal to the Signing Enclave on the Internet Computer, which sends a confirmation request to the Counterseal Authenticator, receives the subscriber&#x27;s authorization, and broadcasts the signed transaction to the destination blockchain.">
+<img src="img/fig-4-4.jpg" alt="a payment under Counterseal. The phone sends an untrusted proposal to the Signing Enclave on the Internet Computer, which sends a confirmation request to the Counterseal Authenticator, receives the subscriber&#x27;s authorization, and sends the signed transaction to the destination blockchain. The result returns to the Signing Enclave, which tells the phone.">
 <figcaption>
 Figure 4.4. The same payment under Counterseal. (1) The Agenda Window on
-the phone or computer sends a proposed transaction to the Signing Enclave. The
+the phone or computer (“the proposer” in the figure) sends a proposed transaction to the Signing Enclave (“the wallet contract”). The
 proposal is treated as untrusted. (2) The SE works out what the
 transaction does from its bytes, applies the account’s policy, and sends
 that description, signed by the SE, to the Counterseal Authenticator. If the
@@ -634,8 +634,9 @@ anything altered. (3) The subscriber reads the description and confirms
 by holding down the physical button on the device, and the device’s
 confirmation goes back to the SE. (4) The SE signs the transaction by
 threshold signature and submits it to the destination blockchain,
-combined with other transactions where that reduces cost. No signed
-transaction ever goes back to the phone or computer. The blockchains and tokens
+combined with other transactions where that reduces cost. (5) The SE
+reads the result from that blockchain. (6) Only then is the phone or
+computer told the result. No signed transaction ever goes back to it. The blockchains and tokens
 shown are examples: the architecture is not limited to particular
 chains, and the figure does not state which chains are supported today.
 The shielding label in the SE box is explained in the text below.
@@ -858,7 +859,7 @@ authorizations were signed in advance; that is not established.</em></p>
       <div><h4>Company</h4><a href="investors.html">For investors</a><a href="investors.html#today">Status and patents</a><a href="investors.html#contact">Contact</a><a href="mailto:alathrop2000@gmail.com">alathrop2000@gmail.com</a></div>
     </div>
     <p class="small legal">© 2026 Counterseal, Inc. In development; not yet available. Nothing on this site is an offer to sell a product, a token or a security. Bybit, Binance, Railgun, Zcash, GNU Taler, Safe and other names belong to their owners and are used only to describe public events and public designs.</p>
-    <p class="small legal site-version">Website version 0.116 · December 29, 2026</p>
+    <p class="small legal site-version">Website version 0.119 · December 30, 2026</p>
   </div>
 </footer>
 <script>
